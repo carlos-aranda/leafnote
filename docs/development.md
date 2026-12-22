@@ -33,7 +33,7 @@ npm --version
 npm ci
 ```
 
-The repository root contains `package.json`, `app.json`, and `App.tsx` in the prototype. Use the existing checkout. Running a project generator here would create another app.
+The repository root contains `package.json` and `app.json`. Screens live in `src/app/`, where each file is an Expo Router route. Use the existing checkout. Running a project generator here would create another app.
 
 ### Daily iteration with Expo Go
 
@@ -45,7 +45,7 @@ The repository root contains `package.json`, `app.json`, and `App.tsx` in the pr
    ```
 
 3. If the installed CLI prompts for the ngrok helper, follow its setup instructions. Confirm the terminal says Expo Go. If it targets a development build, press `s` to switch targets.
-4. Scan the QR code in Expo Go. Save a visible change in `App.tsx` and check that the device refreshes.
+4. Scan the QR code in Expo Go. Save a visible change in `src/app/index.tsx` and check that the device refreshes.
 5. Keep Metro running while editing. Stop it with Ctrl+C when finished. Treat the tunnel URL as externally reachable and avoid sharing it or embedding secrets in client code.
 
 The Codespace's private LAN address is usually unreachable from the phone. The tunnel gives the phone a route to Metro. The explicit ngrok argument worked with the project's CLI. If another CLI rejects it, inspect `npx expo start --help` for supported tunnel options.
@@ -196,7 +196,7 @@ Use small branches and pull requests so a developer can review one behavior at a
 1. Pick one milestone or requirement from the PRD. Write down the expected behavior and acceptance checks before editing.
 2. Start from an up-to-date `main` with a clean working tree. For example, run `git switch -c feat/plant-creation` for the first plant creation change.
 3. If using a coding agent, ask it to inspect the repository and relevant PRD sections, explain the approach, and identify tests. Give it a specific scope. Review the diff yourself, especially new dependencies, generated files, permissions, and storage migrations.
-4. Run `npm run` to discover the project's scripts. Run available checks and exercise the changed workflow on a device. A successful build alone does not verify product behavior.
+4. Run `npm run lint`, `npm run typecheck`, and `npm test`, and exercise the changed workflow on a device. A successful build alone does not verify product behavior.
 5. Review `git status --short` and `git diff`. Stage intended paths explicitly, inspect `git diff --cached`, and commit a coherent change. Examples include `docs: describe the Android build workflow` and `feat: save a watering offline`.
 6. Push the branch and open a pull request with the requirement IDs, behavior change, verification results, and known gaps. Include phone and tablet screenshots for layout changes when available. Review before merging.
 
