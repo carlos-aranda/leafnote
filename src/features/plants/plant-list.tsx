@@ -3,11 +3,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { listPlants } from '@/db/plants';
 import { useQuery } from '@/db/use-query';
+import { describeLastWatering } from '@/features/journal/format-time';
 import { Button } from '@/ui/button';
+import { Footer } from '@/ui/footer';
 import { Message } from '@/ui/message';
 import { colors, fontSize, spacing, touchTarget } from '@/ui/theme';
-
-import { describeLastWatering } from './last-watering';
 
 type PlantListProps = {
   selectedId?: string;
@@ -47,13 +47,13 @@ export function PlantList({ selectedId, onSelect, onAdd }: PlantListProps) {
           );
         }}
       />
-      <View style={[styles.footer, { paddingBottom: spacing.sm + insets.bottom }]}>
+      <Footer bottomInset={insets.bottom}>
         <Text style={styles.notice}>
           Your journal is stored only on this device. Uninstalling LeafNote or clearing its storage
           can erase it.
         </Text>
         <Button title="Add plant" onPress={onAdd} />
-      </View>
+      </Footer>
     </View>
   );
 }
@@ -73,12 +73,5 @@ const styles = StyleSheet.create({
   highlighted: { backgroundColor: colors.selected },
   name: { color: colors.text, fontSize: fontSize.body },
   detail: { color: colors.textMuted, fontSize: fontSize.small },
-  footer: {
-    gap: spacing.sm,
-    paddingTop: spacing.sm,
-    paddingHorizontal: spacing.md,
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
-  },
   notice: { color: colors.textMuted, fontSize: fontSize.small },
 });

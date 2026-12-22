@@ -2,7 +2,6 @@ import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { testRouter } from 'expo-router/testing-library';
 
 import { listPlants } from '@/db/plants';
-import { describeLastWatering } from '@/features/plants/last-watering';
 import { mockAlerts, openApp, PHONE, resize, TABLET } from '@/testing/app';
 
 const press = async (name: RegExp | string) =>
@@ -98,13 +97,4 @@ test('in a wide window the new plant appears selected in the collection', async 
 test('an unknown plant says so', async () => {
   await openApp('/plants/missing');
   expect(await screen.findByText('This plant does not exist')).toBeTruthy();
-});
-
-test('the last watering shows the day it was recorded on', () => {
-  // 03:00 UTC on the 19th was still the evening of the 18th at UTC-6.
-  const occurredAt = Date.parse('2026-12-19T03:00:00Z');
-  expect(describeLastWatering({ occurredAt, utcOffsetMinutes: -360 }, 'en-US')).toBe(
-    'Last watered Dec 18, 2026',
-  );
-  expect(describeLastWatering(null)).toBe('No watering logged');
 });

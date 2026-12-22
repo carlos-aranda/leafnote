@@ -1,25 +1,51 @@
-import { useLocalSearchParams } from 'expo-router';
+import { randomUUID } from 'expo-crypto';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
 import { StyleSheet, Text } from 'react-native';
 
+import { logWatering } from '@/db/journal';
 import { usePlant } from '@/features/plants/use-plant';
 import { Button } from '@/ui/button';
 import { FormScreen } from '@/ui/form-screen';
+import { Message } from '@/ui/message';
 import { TextField } from '@/ui/text-field';
 import { colors, fontSize } from '@/ui/theme';
 import { useConfirmDiscard } from '@/ui/use-confirm-discard';
+import { useSave } from '@/ui/use-save';
 
 export default function LogWateringScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
-  const { data: plant } = usePlant(id);
+  const db = useSQLiteContext();
+  const { id: plantId } = useLocalSearchParams<{ id: string }>();
+  const { data: plant } = usePlant(plantId);
+  // One ID per form, so saving again after a failure cannot log the watering twice.
+  const [entryId] = useState(() => randomUUID());
   const [note, setNote] = useState('');
 
-  useConfirmDiscard(note.trim().length > 0, 'This watering has not been saved.');
+  const allowLeaving = useConfirmDiscard(
+    note.trim().length > 0,
+    'This watering has not been saved.',
+  );
+  const { saving, failed, run } = useSave(async () => {
+    await logWatering(db, { id: entryId, plantId, occurredAt: new Date(), note });
+    allowLeaving();
+    router.dismissTo({ pathname: '/plants/[id]', params: { id: plantId } });
+  });
+
+  if (plant === null) return <Message title="This plant does not exist" />;
 
   return (
-    // Saving a watering is not connected yet, so the button stays disabled.
-    <FormScreen footer={<Button title="Save" disabled />}>
+    <FormScreen
+      error={failed ? 'The watering could not be saved. Your note is still here.' : undefined}
+      footer={
+        <Button
+          title={failed ? 'Try again' : 'Save'}
+          disabled={!plant || saving}
+          onPress={run}
+        />
+      }>
       <Text style={styles.name}>{plant?.name}</Text>
+      <Text style={styles.detail}>Logged with the time you tap Save.</Text>
       <TextField label="Note (optional)" value={note} onChangeText={setNote} multiline />
     </FormScreen>
   );
@@ -27,4 +53,5 @@ export default function LogWateringScreen() {
 
 const styles = StyleSheet.create({
   name: { color: colors.text, fontSize: fontSize.body, fontWeight: '600' },
+  detail: { color: colors.textMuted, fontSize: fontSize.body },
 });

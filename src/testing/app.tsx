@@ -15,9 +15,13 @@ export async function resize(size: { width: number; height: number }) {
   await act(async () => Dimensions.set({ window: metrics, screen: metrics }));
 }
 
-/** Renders the real routes on a real database that already holds `plants`. */
-export async function openApp(initialUrl = '/', plants: { id: string; name: string }[] = []) {
-  const db = testDatabase.openTestDatabase();
+/** Renders the real routes on a real database that already holds `plants`. Pass a `path` to reopen it. */
+export async function openApp(
+  initialUrl = '/',
+  plants: { id: string; name: string }[] = [],
+  path?: string,
+) {
+  const db = testDatabase.openTestDatabase(path);
   await migrate(db);
   for (const plant of plants) await createPlant(db, plant);
   jest.spyOn(testDatabase, 'openTestDatabase').mockReturnValueOnce(db);
