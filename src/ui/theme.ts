@@ -9,11 +9,12 @@ export const colors = {
   textMuted: '#55635A',
   accent: '#30583D',
   onAccent: '#FFFFFF',
+  error: '#A3261B',
 } as const;
 
 export const spacing = { xs: 4, sm: 8, md: 16, lg: 24 } as const;
 
-export const fontSize = { body: 16, title: 20 } as const;
+export const fontSize = { small: 14, body: 16, title: 20 } as const;
 
 export const radius = 8;
 

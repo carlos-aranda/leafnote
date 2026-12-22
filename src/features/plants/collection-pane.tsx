@@ -8,10 +8,11 @@ import { PlantList } from './plant-list';
 type CollectionPaneProps = {
   selectedId?: string;
   onSelect: (id: string) => void;
+  onAdd: () => void;
 };
 
 /** The collection as shown beside the navigator, which has no stack header of its own. */
-export function CollectionPane({ selectedId, onSelect }: CollectionPaneProps) {
+export function CollectionPane({ selectedId, onSelect, onAdd }: CollectionPaneProps) {
   const insets = useSafeAreaInsets();
 
   return (
@@ -19,7 +20,7 @@ export function CollectionPane({ selectedId, onSelect }: CollectionPaneProps) {
       <Text accessibilityRole="header" style={styles.title}>
         Plants
       </Text>
-      <PlantList selectedId={selectedId} onSelect={onSelect} />
+      <PlantList selectedId={selectedId} onSelect={onSelect} onAdd={onAdd} />
     </View>
   );
 }
