@@ -1,10 +1,22 @@
 # Developing LeafNote
 
-LeafNote is a React Native and TypeScript app built with Expo. The current prototype runs in Expo Go and as a standalone Android APK. We built the APK in GitHub Codespaces and installed it on physical Android hardware. That established the build path. Our goal is to ship the working journal as a signed APK that users can update without losing their plants, photos, or reminders.
+LeafNote is a React Native and TypeScript app built with Expo. It stores plants and waterings on the device, and runs in Expo Go and as a standalone Android APK built in GitHub Codespaces. Our goal is to ship the working journal as a signed APK that users can update without losing their plants, photos, or reminders.
 
 We plan to move daily development to a personal laptop with a directly connected phone or emulator. The repository, Expo project, and Android build process stay the same. What changes is where the tools run and how they reach the device.
 
 See the [README](../README.md) for the quick start and the [PRD](PRD.md) for product requirements and acceptance checks. This guide covers Android. Shell examples assume Bash and start at the repository root unless stated otherwise.
+
+## Find your way around
+
+| Path | Contents |
+| --- | --- |
+| `src/app/` | Screens. Each file is an Expo Router route. |
+| `src/features/` | Components and hooks for plants, the journal, and the adaptive layout |
+| `src/db/` | Schema migrations, queries, and the hook that refreshes screens after a write |
+| `src/ui/` | Shared components, form behavior, and the theme |
+| `src/testing/`, `__mocks__/` | Test helpers. Tests run the app's real SQL on Node's built-in SQLite. |
+
+Never edit a migration that has shipped. Add a new one to `src/db/migrations.ts`, so existing journals upgrade in place.
 
 ## Choose the shortest useful feedback loop
 
@@ -116,6 +128,8 @@ The following command worked for the ARM64 test devices. It limits Gradle to two
 ls -lh android/app/build/outputs/apk/release/
 ```
 
+A first build in a two-core Codespace can take around 25 minutes. If it is interrupted, run the same command again: Gradle continues from the finished steps.
+
 Check for a successful build before copying anything. A failed build may leave an older APK in the output directory. The ARM64 flag excludes other architectures. Omit it to use the project's configured architectures when testing other devices.
 
 ### Download from a private forwarded port
@@ -133,7 +147,7 @@ download_dir="$(mktemp -d)" &&
 2. On your phone, sign in to GitHub with the account that owns the Codespace. Open the forwarded HTTPS address from the Ports panel and download `leafnote.apk`.
 3. Install the APK on a personal test device. If Android requests permission to install from that browser, limit it to this test and revoke it afterward.
 4. Stop the server with Ctrl+C and remove the port forwarding. The temporary copy is a snapshot. Repeat the copy for each new build.
-5. Stop Metro, enable airplane mode, and launch LeafNote from its own icon. Confirm the expected change is present. Once persistence ships, save a test plant and reopen the app offline.
+5. Stop Metro, enable airplane mode, and launch LeafNote from its own icon. Confirm the expected change is present. Save a test plant and a watering, force-stop the app, and reopen it offline.
 
 The private file server transfers a completed APK. The ngrok tunnel serves development code. Neither requires the other.
 
