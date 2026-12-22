@@ -1,35 +1,25 @@
-import { useLocalSearchParams, usePreventRemove } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Alert, StyleSheet, Text } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 
-import { placeholderName } from '@/features/plants/placeholder-plants';
+import { usePlant } from '@/features/plants/use-plant';
 import { Button } from '@/ui/button';
 import { FormScreen } from '@/ui/form-screen';
 import { TextField } from '@/ui/text-field';
 import { colors, fontSize } from '@/ui/theme';
+import { useConfirmDiscard } from '@/ui/use-confirm-discard';
 
 export default function LogWateringScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  const { data: plant } = usePlant(id);
   const [note, setNote] = useState('');
 
-  usePreventRemove(note.trim().length > 0, ({ repeat }) => {
-    Alert.alert('Discard this note?', 'This watering has not been saved.', [
-      { text: 'Keep editing', style: 'cancel' },
-      {
-        text: 'Discard',
-        style: 'destructive',
-        onPress: () => {
-          setNote('');
-          repeat();
-        },
-      },
-    ]);
-  });
+  useConfirmDiscard(note.trim().length > 0, 'This watering has not been saved.');
 
   return (
-    // Saving stays disabled until entries can be written to the database.
+    // Saving a watering is not connected yet, so the button stays disabled.
     <FormScreen footer={<Button title="Save" disabled />}>
-      <Text style={styles.name}>{placeholderName(id)}</Text>
+      <Text style={styles.name}>{plant?.name}</Text>
       <TextField label="Note (optional)" value={note} onChangeText={setNote} multiline />
     </FormScreen>
   );
