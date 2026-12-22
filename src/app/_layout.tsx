@@ -1,6 +1,7 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
+import { DatabaseProvider } from '@/db/database-provider';
 import { CollectionPane } from '@/features/plants/collection-pane';
 import { AdaptiveShell } from '@/features/shell/adaptive-shell';
 import { ScreenInsets } from '@/features/shell/screen-insets';
@@ -12,7 +13,7 @@ export default function RootLayout() {
   const isWide = useIsWide();
 
   return (
-    <>
+    <DatabaseProvider>
       <StatusBar style="dark" />
       <Stack
         screenOptions={{
@@ -45,6 +46,6 @@ export default function RootLayout() {
         <Stack.Screen name="plants/[id]/index" options={{ title: 'Plant' }} />
         <Stack.Screen name="plants/[id]/water" options={{ title: 'Log watering' }} />
       </Stack>
-    </>
+    </DatabaseProvider>
   );
 }
