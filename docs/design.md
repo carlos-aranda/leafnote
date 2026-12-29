@@ -84,7 +84,7 @@ All three are Google Fonts. They must be bundled with the app, because LeafNote 
 
 ## Icon
 
-A leaf whose veins look like lines of writing, on a rounded square. In light it is a pale leaf (`#FFE3A8`) on the green accent, in dark a green leaf (`#2F4A2C`) on the amber accent. It appears beside the name on the home screen. It should also become the launcher icon, which still uses Expo's default artwork.
+A leaf whose veins look like lines of writing, on a rounded square. In light it is a pale leaf (`#FFE3A8`) on the green accent, in dark a green leaf (`#2F4A2C`) on the amber accent. It appears beside the name on the home screen. It is also the launcher icon and the splash screen. Android cuts the launcher icon into the phone's own shape and can tint it to match the wallpaper, so its background is always green, even in dark mode. The source is `assets/icon.svg`.
 
 Other icons are simple outlines with rounded ends and a 2 px line. No emoji.
 

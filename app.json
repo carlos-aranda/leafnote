@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "leafnote",
+    "name": "LeafNote",
     "slug": "leafnote",
     "version": "1.0.0",
     "orientation": "default",
@@ -11,9 +11,8 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#3D5A3A",
         "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
@@ -31,8 +30,11 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#F0E6D4",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 120,
           "dark": {
-            "backgroundColor": "#1D211A"
+            "backgroundColor": "#1D211A",
+            "image": "./assets/splash-icon-dark.png"
           }
         }
       ],
