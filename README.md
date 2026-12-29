@@ -1,6 +1,6 @@
 # LeafNote
 
-A very simple plant journaling app for Android phones. It works offline and needs no account.
+A very simple plant journaling app for Android phones. It works offline and needs no account. It speaks English and Spanish.
 
 You can add plants, log waterings with an optional note, and see each plant's history. The [PRD](docs/PRD.md) describes what comes next.
 

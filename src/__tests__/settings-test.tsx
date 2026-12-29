@@ -1,4 +1,4 @@
-import { fireEvent, screen } from '@testing-library/react-native';
+import { fireEvent, screen, within } from '@testing-library/react-native';
 import Storage from 'expo-sqlite/kv-store';
 import { Appearance } from 'react-native';
 
@@ -6,7 +6,8 @@ import { applySavedTheme } from '@/features/settings/use-theme-choice';
 import { openApp } from '@/testing/app';
 
 const setColorScheme = jest.spyOn(Appearance, 'setColorScheme').mockImplementation(() => {});
-const option = (name: string) => screen.findByRole('radio', { name });
+const option = async (name: string) =>
+  within(await screen.findByLabelText('Theme')).getByRole('radio', { name });
 
 beforeEach(() => setColorScheme.mockClear());
 

@@ -109,6 +109,8 @@ Tablets use the phone layout for now. A side-by-side layout may come later.
 
 Plain and short. A little humour is welcome where nothing is at stake, such as "All done. Go put a record on." when today's care is finished. Errors, warnings, and anything about losing data stay serious and clear.
 
+The app is in English and Spanish, and follows the phone unless Settings says otherwise. Spanish addresses the user as "tú". Dates are short, such as "Dec 20th" or "20 dic", and show the year only when it is not the current one.
+
 State what was recorded, not what a plant needs. "Watered 7 days ago" is a fact; "Thirsty" is a guess.
 
 ## Still to decide

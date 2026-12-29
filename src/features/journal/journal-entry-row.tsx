@@ -1,19 +1,21 @@
 import { StyleSheet, Text, View } from 'react-native';
 
+import { useLanguage } from '@/features/language/use-language';
 import type { EntryType, JournalEntry } from '@/model/journal';
 import { spacing, textStyles } from '@/ui/theme';
 import { themed } from '@/ui/use-theme';
 
-import { formatEntryTime } from './format-time';
-
-const entryNames: Record<EntryType, string> = { watering: 'Watering' };
+import { formatDayAndTime } from './format-time';
 
 export function JournalEntryRow({ entry }: { entry: JournalEntry }) {
   const styles = useStyles();
+  const { language, texts } = useLanguage();
+  const entryNames: Record<EntryType, string> = { watering: texts.watering };
+
   return (
     <View style={styles.row}>
       <Text style={styles.type}>{entryNames[entry.type]}</Text>
-      <Text style={styles.time}>{formatEntryTime(entry)}</Text>
+      <Text style={styles.time}>{formatDayAndTime(entry, language)}</Text>
       {entry.note && <Text style={styles.note}>{entry.note}</Text>}
     </View>
   );

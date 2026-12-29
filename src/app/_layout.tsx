@@ -6,6 +6,7 @@ import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
 
 import { DatabaseProvider } from '@/db/database-provider';
+import { useLanguage } from '@/features/language/use-language';
 import { applySavedTheme } from '@/features/settings/use-theme-choice';
 import { ErrorPage } from '@/ui/error-page';
 import { fontFiles } from '@/ui/fonts';
@@ -18,6 +19,7 @@ SplashScreen.preventAutoHideAsync();
 applySavedTheme();
 
 export default function RootLayout() {
+  const { texts } = useLanguage();
   const isDark = useIsDark();
   const colors = useColors();
   const [fontsLoaded, fontError] = useFonts(fontFiles);
@@ -43,8 +45,9 @@ export default function RootLayout() {
     <DatabaseProvider
       renderError={(retry) => (
         <ErrorPage
-          title="LeafNote could not open your journal"
-          body="Your saved plants have not been deleted. Try again, or restart the app. Do not uninstall LeafNote or clear its storage, because that would erase the journal."
+          title={texts.databaseNotOpened}
+          body={texts.databaseNotOpenedHint}
+          retryLabel={texts.tryAgain}
           onRetry={retry}
         />
       )}>
@@ -57,9 +60,9 @@ export default function RootLayout() {
             route.name === '(tabs)' ? <>{children}</> : <ScreenInsets>{children}</ScreenInsets>
           }>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          <Stack.Screen name="plants/new" options={{ title: 'Add plant' }} />
-          <Stack.Screen name="plants/[id]/index" options={{ title: 'Plant' }} />
-          <Stack.Screen name="plants/[id]/water" options={{ title: 'Log watering' }} />
+          <Stack.Screen name="plants/new" options={{ title: texts.addPlant }} />
+          <Stack.Screen name="plants/[id]/index" options={{ title: texts.plant }} />
+          <Stack.Screen name="plants/[id]/water" options={{ title: texts.logWatering }} />
         </Stack>
       </ThemeProvider>
     </DatabaseProvider>
@@ -84,10 +87,12 @@ function navigationTheme(isDark: boolean, colors: Colors) {
 
 /** Expo Router shows this when a screen crashes. */
 export function ErrorBoundary({ retry }: ErrorBoundaryProps) {
+  const { texts } = useLanguage();
   return (
     <ErrorPage
-      title="Something went wrong"
-      body="This is a bug in LeafNote. Your saved plants have not been deleted. Try again, or restart the app."
+      title={texts.crashed}
+      body={texts.crashedHint}
+      retryLabel={texts.tryAgain}
       onRetry={retry}
     />
   );

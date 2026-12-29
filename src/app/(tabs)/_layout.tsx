@@ -1,6 +1,7 @@
 import { Tabs } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useLanguage } from '@/features/language/use-language';
 import { Icon } from '@/ui/icon';
 import { ScreenInsets } from '@/ui/screen-insets';
 import { menuHeight, textStyles } from '@/ui/theme';
@@ -8,6 +9,7 @@ import { useColors } from '@/ui/use-theme';
 
 /** The bottom menu. Plant pages and forms open on top of it, from the layout one folder up. */
 export default function TabsLayout() {
+  const { texts } = useLanguage();
   const colors = useColors();
   const { bottom } = useSafeAreaInsets();
 
@@ -34,14 +36,14 @@ export default function TabsLayout() {
         options={{
           title: 'LeafNote',
           headerTitleStyle: textStyles.appName,
-          tabBarLabel: 'Plants',
+          tabBarLabel: texts.plants,
           tabBarIcon: ({ color }) => <Icon name="plant" color={color} />,
         }}
       />
       <Tabs.Screen
         name="settings"
         options={{
-          title: 'Settings',
+          title: texts.settings,
           tabBarIcon: ({ color }) => <Icon name="sliders" color={color} />,
         }}
       />

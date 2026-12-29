@@ -37,7 +37,8 @@
         }
       ],
       "expo-system-ui",
-      "expo-asset"
+      "expo-asset",
+      "expo-localization"
     ],
     "scheme": "leafnote",
     "experiments": {

@@ -2,7 +2,8 @@ import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { listPlants } from '@/db/plants';
 import { useQuery } from '@/db/use-query';
-import { describeLastWatering } from '@/features/journal/format-time';
+import { useDescribeLastWatering } from '@/features/journal/use-last-watering';
+import { useLanguage } from '@/features/language/use-language';
 import { Button } from '@/ui/button';
 import { Footer } from '@/ui/footer';
 import { Message } from '@/ui/message';
@@ -16,6 +17,8 @@ type PlantListProps = {
 
 export function PlantList({ onSelect, onAdd }: PlantListProps) {
   const styles = useStyles();
+  const { texts } = useLanguage();
+  const describeLastWatering = useDescribeLastWatering();
   const { data: plants, error } = useQuery(listPlants);
 
   return (
@@ -27,9 +30,9 @@ export function PlantList({ onSelect, onAdd }: PlantListProps) {
         keyExtractor={(plant) => plant.id}
         ListEmptyComponent={
           error ? (
-            <Message title="Your plants could not be loaded" body="Restart LeafNote to try again." />
+            <Message title={texts.plantsNotLoaded} body={texts.restartToTryAgain} />
           ) : plants ? (
-            <Message title="No plants yet" body="Add your first plant to start its journal." />
+            <Message title={texts.noPlantsYet} body={texts.noPlantsYetHint} />
           ) : undefined
         }
         renderItem={({ item }) => (
@@ -43,7 +46,7 @@ export function PlantList({ onSelect, onAdd }: PlantListProps) {
         )}
       />
       <Footer>
-        <Button title="Add plant" onPress={onAdd} />
+        <Button title={texts.addPlant} onPress={onAdd} />
       </Footer>
     </View>
   );

@@ -1,31 +1,32 @@
 import Constants from 'expo-constants';
 import { ScrollView, StyleSheet } from 'react-native';
 
+import {
+  chooseLanguage,
+  useLanguage,
+  useLanguageChoice,
+} from '@/features/language/use-language';
+import { LanguagePicker } from '@/features/settings/language-picker';
 import { ThemePicker } from '@/features/settings/theme-picker';
 import { useThemeChoice } from '@/features/settings/use-theme-choice';
-import type { ThemeChoice } from '@/model/settings';
 import { Card } from '@/ui/card';
 import { spacing } from '@/ui/theme';
 
-const themeNotes: Record<ThemeChoice, string> = {
-  automatic: 'Follows your phone.',
-  light: 'Always light.',
-  dark: 'Always dark, like your music.',
-};
-
 export default function SettingsScreen() {
-  const { choice, choose } = useThemeChoice();
+  const { texts } = useLanguage();
+  const theme = useThemeChoice();
+  const languageChoice = useLanguageChoice();
 
   return (
     <ScrollView contentContainerStyle={styles.content}>
-      <Card title="Theme" text={themeNotes[choice]}>
-        <ThemePicker selected={choice} onSelect={choose} />
+      <Card title={texts.theme} text={texts.themeNotes[theme.choice]}>
+        <ThemePicker selected={theme.choice} onSelect={theme.choose} />
       </Card>
-      <Card
-        title="Your journal"
-        text="Everything is saved on this device only. Uninstalling LeafNote or clearing its storage erases it."
-      />
-      <Card title="About" text={`LeafNote ${Constants.expoConfig?.version ?? ''}`.trim()} />
+      <Card title={texts.language} text={texts.languageNotes[languageChoice]}>
+        <LanguagePicker selected={languageChoice} onSelect={chooseLanguage} />
+      </Card>
+      <Card title={texts.yourJournal} text={texts.storedOnDevice} />
+      <Card title={texts.about} text={`LeafNote ${Constants.expoConfig?.version ?? ''}`.trim()} />
     </ScrollView>
   );
 }

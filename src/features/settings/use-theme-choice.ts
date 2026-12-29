@@ -20,12 +20,7 @@ export function useThemeChoice() {
   const choose = (next: ThemeChoice) => {
     setChoice(next);
     apply(next);
-    try {
-      saveThemeChoice(next);
-    } catch (error) {
-      // The theme still changes, but only until the app restarts.
-      console.warn('Saving the theme failed', error);
-    }
+    saveThemeChoice(next);
   };
 
   return { choice, choose };

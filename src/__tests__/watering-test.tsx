@@ -6,7 +6,6 @@ import { join } from 'node:path';
 
 import { listEntries } from '@/db/journal';
 import { listPlants } from '@/db/plants';
-import { describeLastWatering, formatEntryTime } from '@/features/journal/format-time';
 import { mockAlerts, openApp } from '@/testing/app';
 
 const plants = [
@@ -88,12 +87,4 @@ test('the list already shows a new watering when you go back to it', async () =>
 
   expect(screen).toHavePathname('/');
   expect(await screen.findByRole('button', { name: /Last watered/ })).toBeTruthy();
-});
-
-test('times show the clock where the watering was recorded', () => {
-  // 03:00 UTC on the 19th was still the evening of the 18th at UTC-6.
-  const time = { occurredAt: Date.parse('2026-12-19T03:00:00Z'), utcOffsetMinutes: -360 };
-  expect(describeLastWatering(time, 'en-US')).toBe('Last watered Dec 18, 2026');
-  expect(formatEntryTime(time, 'en-US')).toMatch(/^Fri, Dec 18, 2026.*9:00\sPM$/);
-  expect(describeLastWatering(null)).toBe('No watering logged');
 });

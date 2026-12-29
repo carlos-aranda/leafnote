@@ -1,0 +1,59 @@
+import type { LanguageChoice, ThemeChoice } from '@/model/settings';
+
+/** Every text the app shows. Each language implements all of it, or the app does not compile. */
+export type Texts = {
+  // Used on several screens
+  save: string;
+  tryAgain: string;
+  restartToTryAgain: string;
+  automatic: string;
+
+  // Plants
+  plants: string;
+  plant: string;
+  addPlant: string;
+  noPlantsYet: string;
+  noPlantsYetHint: string;
+  plantsNotLoaded: string;
+  plantNotLoaded: string;
+  plantMissing: string;
+  name: string;
+  nameExample: string;
+  plantNotSaved: string;
+
+  // Journal
+  watering: string;
+  logWatering: string;
+  lastWatered: (date: string) => string;
+  noWateringLogged: string;
+  noEntriesYet: string;
+  noEntriesYetHint: string;
+  loggedWhenSaved: string;
+  optionalNote: string;
+  wateringNotSaved: string;
+
+  // Leaving a form
+  discardQuestion: string;
+  unsavedPlant: string;
+  unsavedWatering: string;
+  keepEditing: string;
+  discard: string;
+
+  // Settings
+  settings: string;
+  theme: string;
+  themeNotes: Record<ThemeChoice, string>;
+  light: string;
+  dark: string;
+  language: string;
+  languageNotes: Record<LanguageChoice, string>;
+  yourJournal: string;
+  storedOnDevice: string;
+  about: string;
+
+  // When the app cannot continue
+  databaseNotOpened: string;
+  databaseNotOpenedHint: string;
+  crashed: string;
+  crashedHint: string;
+};

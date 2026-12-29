@@ -2,9 +2,10 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { describeLastWatering } from '@/features/journal/format-time';
 import { JournalEntryRow } from '@/features/journal/journal-entry-row';
 import { useEntries } from '@/features/journal/use-entries';
+import { useDescribeLastWatering } from '@/features/journal/use-last-watering';
+import { useLanguage } from '@/features/language/use-language';
 import { usePlant } from '@/features/plants/use-plant';
 import { Button } from '@/ui/button';
 import { Footer } from '@/ui/footer';
@@ -15,14 +16,16 @@ import { themed } from '@/ui/use-theme';
 export default function PlantProfileScreen() {
   const styles = useStyles();
   const { id } = useLocalSearchParams<{ id: string }>();
+  const { texts } = useLanguage();
+  const describeLastWatering = useDescribeLastWatering();
   const insets = useSafeAreaInsets();
   const { data: plant, error: plantError } = usePlant(id);
   const { data: entries, error: entriesError } = useEntries(id);
 
   if (plantError || entriesError) {
-    return <Message title="This plant could not be loaded" body="Restart LeafNote to try again." />;
+    return <Message title={texts.plantNotLoaded} body={texts.restartToTryAgain} />;
   }
-  if (plant === null) return <Message title="This plant does not exist" />;
+  if (plant === null) return <Message title={texts.plantMissing} />;
   if (!plant || !entries) return null;
 
   return (
@@ -41,13 +44,13 @@ export default function PlantProfileScreen() {
           </View>
         }
         ListEmptyComponent={
-          <Message title="No entries yet" body="Care you log will appear here." />
+          <Message title={texts.noEntriesYet} body={texts.noEntriesYetHint} />
         }
         renderItem={({ item }) => <JournalEntryRow entry={item} />}
       />
       <Footer bottomInset={insets.bottom}>
         <Button
-          title="Log watering"
+          title={texts.logWatering}
           onPress={() => router.push({ pathname: '/plants/[id]/water', params: { id } })}
         />
       </Footer>

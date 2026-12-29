@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { StyleSheet, Text } from 'react-native';
 
 import { logWatering } from '@/db/journal';
+import { useLanguage } from '@/features/language/use-language';
 import { useConfirmDiscard } from '@/features/navigation/use-confirm-discard';
 import { usePlant } from '@/features/plants/use-plant';
 import { Button } from '@/ui/button';
@@ -17,6 +18,7 @@ import { themed } from '@/ui/use-theme';
 
 export default function LogWateringScreen() {
   const styles = useStyles();
+  const { texts } = useLanguage();
   const db = useSQLiteContext();
   const { id: plantId } = useLocalSearchParams<{ id: string }>();
   const { data: plant } = usePlant(plantId);
@@ -26,7 +28,7 @@ export default function LogWateringScreen() {
 
   const allowLeaving = useConfirmDiscard(
     note.trim().length > 0,
-    'This watering has not been saved.',
+    texts.unsavedWatering,
   );
   const { saving, failed, run } = useSave(async () => {
     await logWatering(db, { id: entryId, plantId, occurredAt: new Date(), note });
@@ -34,21 +36,21 @@ export default function LogWateringScreen() {
     router.dismissTo({ pathname: '/plants/[id]', params: { id: plantId } });
   });
 
-  if (plant === null) return <Message title="This plant does not exist" />;
+  if (plant === null) return <Message title={texts.plantMissing} />;
 
   return (
     <FormScreen
-      error={failed ? 'The watering could not be saved. Your note is still here.' : undefined}
+      error={failed ? texts.wateringNotSaved : undefined}
       footer={
         <Button
-          title={failed ? 'Try again' : 'Save'}
+          title={failed ? texts.tryAgain : texts.save}
           disabled={!plant || saving}
           onPress={run}
         />
       }>
       <Text style={styles.name}>{plant?.name}</Text>
-      <Text style={styles.detail}>Logged with the time you tap Save.</Text>
-      <TextField label="Note (optional)" value={note} onChangeText={setNote} multiline />
+      <Text style={styles.detail}>{texts.loggedWhenSaved}</Text>
+      <TextField label={texts.optionalNote} value={note} onChangeText={setNote} multiline />
     </FormScreen>
   );
 }

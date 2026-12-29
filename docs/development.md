@@ -11,13 +11,15 @@ See the [README](../README.md) for the quick start and the [PRD](PRD.md) for pro
 | Path | Contents |
 | --- | --- |
 | `src/app/` | Screens. Each file is an Expo Router route. The ones in `(tabs)/` appear in the bottom menu |
-| `src/features/` | Components and hooks for plants, the journal, and settings, and `navigation/` for hooks that need the router |
+| `src/features/` | Components and hooks for plants, the journal, settings, and the app's language, and `navigation/` for hooks that need the router |
 | `src/model/` | What a plant, a journal entry, and a setting are. Plain types that depend on nothing |
 | `src/db/` | Schema migrations, queries, and the hook that refreshes screens after a write. Queries turn rows into model types |
 | `src/ui/` | Shared components, form behavior, and the theme. Colours, fonts, and sizes are in `theme.ts` and follow [design.md](design.md) |
 | `src/testing/`, `__mocks__/` | Test helpers. Tests run the app's real SQL on Node's built-in SQLite. |
 
 Dependencies point one way: screens use features, and features use `src/ui`. Screens and features read data through `src/db`, which uses `src/model`. `src/db` and `src/ui` never import each other, and only screens and `src/features/navigation/` use the router. `npm run lint` checks these rules. It also rejects `any` and type casts.
+
+Every text the app shows is listed in `src/features/language/texts.ts` and written in `english.ts` and `spanish.ts`. A text missing from either one does not compile.
 
 Never edit a migration that has shipped. Add a new one to `src/db/migrations.ts`, so existing journals upgrade in place.
 

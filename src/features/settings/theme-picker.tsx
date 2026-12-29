@@ -1,21 +1,23 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { useLanguage } from '@/features/language/use-language';
 import type { ThemeChoice } from '@/model/settings';
 import { darkColors, lightColors, radius, spacing, textStyles, type Colors } from '@/ui/theme';
 import { themed } from '@/ui/use-theme';
-
-const options: { choice: ThemeChoice; label: string; previews: Colors[] }[] = [
-  { choice: 'automatic', label: 'Automatic', previews: [lightColors, darkColors] },
-  { choice: 'light', label: 'Light', previews: [lightColors] },
-  { choice: 'dark', label: 'Dark', previews: [darkColors] },
-];
 
 type ThemePickerProps = { selected: ThemeChoice; onSelect: (choice: ThemeChoice) => void };
 
 export function ThemePicker({ selected, onSelect }: ThemePickerProps) {
   const styles = useStyles();
+  const { texts } = useLanguage();
+  const options: { choice: ThemeChoice; label: string; previews: Colors[] }[] = [
+    { choice: 'automatic', label: texts.automatic, previews: [lightColors, darkColors] },
+    { choice: 'light', label: texts.light, previews: [lightColors] },
+    { choice: 'dark', label: texts.dark, previews: [darkColors] },
+  ];
+
   return (
-    <View accessibilityRole="radiogroup" accessibilityLabel="Theme" style={styles.options}>
+    <View accessibilityRole="radiogroup" accessibilityLabel={texts.theme} style={styles.options}>
       {options.map(({ choice, label, previews }) => (
         <Pressable
           key={choice}
