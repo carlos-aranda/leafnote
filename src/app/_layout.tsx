@@ -61,7 +61,7 @@ export default function RootLayout() {
           }>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="plants/new" options={{ title: texts.addPlant }} />
-          <Stack.Screen name="plants/[id]/index" options={{ title: texts.plant }} />
+          <Stack.Screen name="plants/[id]/index" options={{ headerShown: false }} />
           <Stack.Screen name="plants/[id]/water" options={{ title: texts.logWatering }} />
         </Stack>
       </ThemeProvider>

@@ -7,10 +7,12 @@ export type Texts = {
   tryAgain: string;
   restartToTryAgain: string;
   automatic: string;
+  back: string;
 
   // Plants
   plants: string;
-  plant: string;
+  myPlants: string;
+  plantCount: (count: number) => string;
   addPlant: string;
   noPlantsYet: string;
   noPlantsYetHint: string;
@@ -25,6 +27,8 @@ export type Texts = {
   watering: string;
   logWatering: string;
   lastWatered: (date: string) => string;
+  /** 0 is today. */
+  daysAgo: (days: number) => string;
   noWateringLogged: string;
   noEntriesYet: string;
   noEntriesYetHint: string;

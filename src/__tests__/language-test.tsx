@@ -2,7 +2,7 @@ import { act, fireEvent, screen } from '@testing-library/react-native';
 import { useLocales, type Locale } from 'expo-localization';
 
 import { loadLanguageChoice } from '@/db/settings';
-import { formatDay, formatDayAndTime } from '@/features/journal/format-time';
+import { daysSince, formatDay, formatDayAndTime, formatToday } from '@/features/journal/format-time';
 import { chooseLanguage } from '@/features/language/use-language';
 import { openApp } from '@/testing/app';
 
@@ -68,6 +68,23 @@ describe('dates', () => {
   test('include the year only when it is not the current one', () => {
     expect(formatDay(on('2025-12-20T12:00:00Z'), 'en', now)).toBe('Dec 20th, 2025');
     expect(formatDay(on('2025-12-20T12:00:00Z'), 'es', now)).toBe('20 dic 2025');
+  });
+
+  test('name today in full', () => {
+    expect(formatToday(now, 'en')).toBe('Tuesday, December 29th');
+    expect(formatToday(now, 'es')).toBe('Martes, 29 de diciembre');
+  });
+
+  test('count calendar days, not hours', () => {
+    const at = (date: Date) => ({
+      occurredAt: date.getTime(),
+      utcOffsetMinutes: -date.getTimezoneOffset(),
+    });
+    const morning = new Date(2026, 11, 29, 8);
+    expect(daysSince(at(new Date(2026, 11, 29, 0, 5)), morning)).toBe(0);
+    expect(daysSince(at(new Date(2026, 11, 28, 23, 55)), morning)).toBe(1);
+    expect(daysSince(at(new Date(2026, 11, 1)), morning)).toBe(28);
+    expect(daysSince(at(new Date(2026, 11, 30)), morning)).toBe(0);
   });
 
   test('use the right English ending', () => {

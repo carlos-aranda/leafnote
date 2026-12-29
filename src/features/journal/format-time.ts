@@ -21,6 +21,25 @@ export function formatDayAndTime(time: LocalTime, language: Language, now = new 
   return `${weekday}, ${formatDay(time, language, now)}, ${clock}`;
 }
 
+/** Today as a full date, such as "Monday, December 21st" or "Lunes, 21 de diciembre". */
+export function formatToday(now: Date, language: Language) {
+  const weekday = now.toLocaleString(locales[language], { weekday: 'long' });
+  const month = now.toLocaleString(locales[language], { month: 'long' });
+  const day = now.getDate();
+  if (language === 'en') return `${weekday}, ${month} ${ordinal(day)}`;
+  return `${weekday.charAt(0).toUpperCase()}${weekday.slice(1)}, ${day} de ${month}`;
+}
+
+/** Counts calendar days, so late yesterday evening is 1 day ago. Never negative. */
+export function daysSince(time: LocalTime, now: Date) {
+  const then = dayNumber(time.occurredAt, time.utcOffsetMinutes);
+  return Math.max(0, dayNumber(now.getTime(), -now.getTimezoneOffset()) - then);
+}
+
+function dayNumber(milliseconds: number, utcOffsetMinutes: number) {
+  return Math.floor((milliseconds + utcOffsetMinutes * 60_000) / 86_400_000);
+}
+
 /**
  * The date as it was where it was recorded, even if the phone has changed time zone since. Read it
  * with the UTC methods only.

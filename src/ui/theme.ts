@@ -1,8 +1,12 @@
 /** The visual rules from docs/design.md. Components read them from here, never as loose values. */
 export type Colors = {
   background: string;
+  /** Lamplight: from the lamp, through the edge of its light, to the background. */
+  glow: string;
+  glowEdge: string;
   card: string;
   cardEdge: string;
+  iconTile: string;
   menuBar: string;
   menuActive: string;
   line: string;
@@ -11,13 +15,19 @@ export type Colors = {
   textMuted: string;
   accent: string;
   onAccent: string;
+  appIconLeaf: string;
+  water: string;
+  growth: string;
   error: string;
 };
 
 export const lightColors: Colors = {
   background: '#F0E6D4',
+  glow: '#FFD58C',
+  glowEdge: '#F6E2BD',
   card: '#FFFAF0',
   cardEdge: '#D9C9AB',
+  iconTile: '#F0E6D4',
   menuBar: '#FFFAF0',
   menuActive: '#35522F',
   line: '#E6D9C1',
@@ -26,13 +36,19 @@ export const lightColors: Colors = {
   textMuted: '#675F4C',
   accent: '#3D5A3A',
   onAccent: '#FFFAF0',
+  appIconLeaf: '#FFE3A8',
+  water: '#2B6C8A',
+  growth: '#4C6B2C',
   error: '#A3261B',
 };
 
 export const darkColors: Colors = {
   background: '#1D211A',
+  glow: '#6B4A22',
+  glowEdge: '#353020',
   card: '#2B3026',
   cardEdge: '#12150F',
+  iconTile: '#3A4133',
   menuBar: '#252A20',
   menuActive: '#F3B562',
   line: '#40473A',
@@ -41,6 +57,9 @@ export const darkColors: Colors = {
   textMuted: '#C2BDA9',
   accent: '#F3B562',
   onAccent: '#2A1C08',
+  appIconLeaf: '#2F4A2C',
+  water: '#9CC9DD',
+  growth: '#B9CF8F',
   error: '#FFB3A3',
 };
 
@@ -50,9 +69,10 @@ export const darkColors: Colors = {
  */
 export const textStyles = {
   /** Only for the LeafNote name. */
-  appName: { fontFamily: 'BreeSerif_400Regular', fontSize: 28 },
+  appName: { fontFamily: 'BreeSerif_400Regular', fontSize: 40 },
   title: { fontFamily: 'Gabarito_700Bold', fontSize: 30 },
   heading: { fontFamily: 'Gabarito_600SemiBold', fontSize: 20 },
+  section: { fontFamily: 'Gabarito_600SemiBold', fontSize: 22 },
   cardTitle: { fontFamily: 'Gabarito_600SemiBold', fontSize: 18 },
   button: { fontFamily: 'Gabarito_600SemiBold', fontSize: 18 },
   body: { fontFamily: 'Figtree_400Regular', fontSize: 16 },
@@ -65,7 +85,7 @@ export const textStyles = {
 
 export const spacing = { xs: 4, sm: 8, md: 18, lg: 24 };
 
-export const radius = { card: 20, button: 17, input: 14 };
+export const radius = { menu: 22, card: 20, picture: 13, button: 17, input: 14 };
 
 /** Height of the bottom menu, without the phone's own bar below it. */
 export const menuHeight = 68;

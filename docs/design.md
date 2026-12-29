@@ -99,7 +99,11 @@ Other icons are simple outlines with rounded ends and a 2 px line. No emoji.
 
 **Home.** Icon, name, and date, with Search and Add on the right. Then Today's care: each reminder has an icon, a time, and a checkbox. Then the plant cards, two per row on a phone, with photo, name, species, and last watering. The bottom menu has Plants, Calendar, Journal, and Settings.
 
+Until a plant has a photo, its card shows a small plant outline on a plain tile. Cards say how long ago the last watering was, such as "3 days ago", and give the date after a month. An empty collection shows a short message and one large Add plant button.
+
 **Plant.** Large photo, name, species, status label, and last watering. Then Timeline, Water, Health, and Growth, which filter the journal below. Each entry has an icon, title, date, note, and any photos. "Add entry" stays at the bottom.
+
+A plant without a photo starts with its name instead. The last watering is a full sentence here: "Last watered on Dec 20th".
 
 **Settings.** Theme choice, language (Automatic, English, or Español), a reminder that the journal is stored only on this device, and the app version.
 
@@ -115,5 +119,4 @@ State what was recorded, not what a plant needs. "Watered 7 days ago" is a fact;
 
 ## Still to decide
 
-- What a plant card shows before it has a photo
-- Empty screens, forms, and error pages
+- Forms and error pages
