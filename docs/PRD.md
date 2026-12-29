@@ -1,6 +1,6 @@
 # LeafNote | Product requirements document
 
-**Draft 0.1 · Android phones and tablets · Open-source project**
+**Draft 0.1 · Android phones · Open-source project**
 
 ## Product goal
 
@@ -26,7 +26,7 @@ Each milestone should leave a working app. The order is a proposal for dividing 
 
 | ID | Deliverable | Exit check |
 | --- | --- | --- |
-| M1 | Create and open a plant, log a watering, and show the updated history on phone and tablet. Save locally from day one. | AC-01, AC-02, AC-03 |
+| M1 | Create and open a plant, log a watering, and show the updated history on a phone. Save locally from day one. | AC-01, AC-02, AC-03 |
 | M2 | Complete collection management, event categories, editing, filters, and calendar. | AC-04 through AC-07 |
 | M3 | Capture, import, manage, and review photos. | AC-08 through AC-10 |
 | M4 | Schedule local reminders, resolve tasks, and reconcile recorded care. | AC-11 through AC-16 |
@@ -53,7 +53,7 @@ Open **Plants** to see your collection and upcoming tasks. Each card shows a cov
 Choose **Add plant**, give it a display name, and save. Common name, scientific name, acquisition date, location, pot size and material, substrate, notes, and photos are optional. Two plants of the same species have separate identities. Moving “Monstera · kitchen” to the living room or renaming it preserves its history.
 
 - **On a phone**, tapping a card opens the profile. Returning to the collection preserves the current search and scroll position.
-- **On a wide tablet**, the collection and selected profile can sit side by side. Changing the window size should preserve the selection and any draft.
+- **On a tablet**, the app runs with the phone layout. A layout with the collection and profile side by side is postponed.
 - **To archive**, choose a reason such as gifted, died, or no longer in the collection. Hide the plant from active care, stop its reminders, and preserve its journal and photos. Restoring it brings it back without firing old reminders.
 
 ### FR-02 · Record care or observations
@@ -129,7 +129,7 @@ All core workflows must work without network access or sign-in. Store records an
 | --- | --- | --- |
 | AC-01 | FR-01 | Start with an empty collection. Save two plants with the same display name. They open independently and each shows no recorded watering. |
 | AC-02 | FR-02, FR-06 | In airplane mode, water one of those plants with no optional fields. Close and reopen LeafNote. Only that plant has a watering and a last-watered date. |
-| AC-03 | FR-01 | Open the collection and a profile on a phone and a wide tablet. Resize while entering a watering note. The selected plant and draft survive, and Save remains reachable. |
+| AC-03 | FR-01 | Open the collection and a profile on a phone. Rotate it while entering a watering note. The selected plant and draft survive, and Save remains reachable. |
 | AC-04 | FR-01 | Rename and relocate a plant. Find it by its new name and location. Archive and restore it. Its prior entries remain accessible throughout. |
 | AC-05 | FR-02 | Record a pest sighting, treatment, new leaf, leaf loss, and repotting. Filter for pests, then clear the filter. The complete chronology returns. |
 | AC-06 | FR-02, FR-04 | Log waterings for Monday and Friday. Correct Friday to Sunday of the previous week. Monday becomes the latest. Delete Monday and verify Sunday is now latest in every view. |

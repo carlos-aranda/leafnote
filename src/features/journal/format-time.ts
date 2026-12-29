@@ -1,4 +1,4 @@
-type LocalTime = { occurredAt: number; utcOffsetMinutes: number };
+import type { LocalTime } from '@/model/journal';
 
 /**
  * Formats a time as it was on the clock where it was recorded, even if the device has changed time

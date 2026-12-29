@@ -5,13 +5,13 @@ import { useState } from 'react';
 import { StyleSheet, Text } from 'react-native';
 
 import { logWatering } from '@/db/journal';
+import { useConfirmDiscard } from '@/features/navigation/use-confirm-discard';
 import { usePlant } from '@/features/plants/use-plant';
 import { Button } from '@/ui/button';
 import { FormScreen } from '@/ui/form-screen';
 import { Message } from '@/ui/message';
 import { TextField } from '@/ui/text-field';
 import { colors, fontSize } from '@/ui/theme';
-import { useConfirmDiscard } from '@/ui/use-confirm-discard';
 import { useSave } from '@/ui/use-save';
 
 export default function LogWateringScreen() {

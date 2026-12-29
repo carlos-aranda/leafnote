@@ -1,8 +1,7 @@
 /** Visual values live here so a redesign does not have to touch every screen. */
 export const colors = {
   background: '#FFFFFF',
-  surface: '#F3F7F4',
-  selected: '#DCE9E0',
+  pressed: '#DCE9E0',
   border: '#C9D6CD',
   inputBorder: '#6B7F72',
   text: '#1B241E',

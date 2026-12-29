@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import type { EntryType, JournalEntry } from '@/db/journal';
+import type { EntryType, JournalEntry } from '@/model/journal';
 import { colors, fontSize, spacing } from '@/ui/theme';
 
 import { formatEntryTime } from './format-time';

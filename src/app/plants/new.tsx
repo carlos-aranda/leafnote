@@ -4,10 +4,10 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
 
 import { createPlant } from '@/db/plants';
+import { useConfirmDiscard } from '@/features/navigation/use-confirm-discard';
 import { Button } from '@/ui/button';
 import { FormScreen } from '@/ui/form-screen';
 import { TextField } from '@/ui/text-field';
-import { useConfirmDiscard } from '@/ui/use-confirm-discard';
 import { useSave } from '@/ui/use-save';
 
 export default function AddPlantScreen() {

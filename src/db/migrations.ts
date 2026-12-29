@@ -1,4 +1,5 @@
 import type { Database } from './database';
+import { number } from './row';
 
 /**
  * Each entry upgrades the schema by one version. Entries that have shipped must never change: add
@@ -36,8 +37,8 @@ export async function migrate(db: Database, steps: readonly string[] = migration
   // Both settings are ignored inside a transaction, so they come first.
   await db.execAsync('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
 
-  const row = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
-  const current = row?.user_version ?? 0;
+  const row = await db.getFirstAsync('PRAGMA user_version', []);
+  const current = row ? number(row, 'user_version') : 0;
   if (current > steps.length) {
     throw new Error(`Database version ${current} is newer than this app supports.`);
   }

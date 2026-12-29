@@ -8,6 +8,8 @@ import { useQuery } from '@/db/use-query';
 import * as testDatabase from '@/testing/test-database';
 import { Button } from '@/ui/button';
 
+const renderError = (retry: () => void) => <Button title="Could not open" onPress={retry} />;
+
 function PlantNames({ label }: { label: string }) {
   const { data } = useQuery(listPlants);
   return <Text>{`${label}: ${data?.map((plant) => plant.name).join(', ') ?? 'loading'}`}</Text>;
@@ -20,7 +22,7 @@ function AddPlant() {
 
 test('every visible query updates after a write', async () => {
   await render(
-    <DatabaseProvider>
+    <DatabaseProvider renderError={renderError}>
       <PlantNames label="List" />
       <PlantNames label="Profile" />
       <AddPlant />
@@ -34,7 +36,7 @@ test('every visible query updates after a write', async () => {
   expect(await screen.findByText('Profile: Monstera')).toBeTruthy();
 });
 
-test('a failed migration explains itself and can be retried', async () => {
+test('a failed migration is reported and can be retried', async () => {
   const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
   const working = testDatabase.openTestDatabase();
   const open = jest.spyOn(testDatabase, 'openTestDatabase').mockReturnValueOnce({
@@ -45,14 +47,14 @@ test('a failed migration explains itself and can be retried', async () => {
   });
 
   await render(
-    <DatabaseProvider>
+    <DatabaseProvider renderError={renderError}>
       <Text>App</Text>
     </DatabaseProvider>,
   );
-  await screen.findByText('LeafNote could not open your journal');
+  const retry = await screen.findByRole('button', { name: 'Could not open' });
   expect(screen.queryByText('App')).toBeNull();
 
-  await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
+  await fireEvent.press(retry);
   expect(await screen.findByText('App')).toBeTruthy();
 
   open.mockRestore();

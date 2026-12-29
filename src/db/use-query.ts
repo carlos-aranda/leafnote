@@ -24,6 +24,7 @@ export function useQuery<T>(query: Query<T>): { data?: T; error?: unknown } {
       try {
         next = { query, data: await query(db) };
       } catch (error) {
+        console.warn('Loading failed', error);
         next = { query, error };
       }
       // A slower, older run must not overwrite a newer one.

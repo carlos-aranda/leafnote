@@ -1,58 +1,45 @@
-import { Stack } from 'expo-router';
+import { Stack, type ErrorBoundaryProps } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
 import { DatabaseProvider } from '@/db/database-provider';
-import { CollectionPane } from '@/features/plants/collection-pane';
-import { AdaptiveShell } from '@/features/shell/adaptive-shell';
-import { ScreenInsets } from '@/features/shell/screen-insets';
-import {
-  isShowing,
-  newPlantRoute,
-  profileRoute,
-  selectedPlantId,
-  showBesideCollection,
-  type DetailRoute,
-} from '@/features/shell/detail-routes';
-import { useIsWide } from '@/features/shell/use-is-wide';
+import { ErrorPage } from '@/ui/error-page';
+import { ScreenInsets } from '@/ui/screen-insets';
 import { colors } from '@/ui/theme';
 
 export default function RootLayout() {
-  const isWide = useIsWide();
-
   return (
-    <DatabaseProvider>
+    <DatabaseProvider
+      renderError={(retry) => (
+        <ErrorPage
+          title="LeafNote could not open your journal"
+          body="Your saved plants have not been deleted. Try again, or restart the app. Do not uninstall LeafNote or clear its storage, because that would erase the journal."
+          onRetry={retry}
+        />
+      )}>
       <StatusBar style="dark" />
       <Stack
         screenOptions={{
           headerTintColor: colors.accent,
           headerTitleStyle: { color: colors.text },
           contentStyle: { backgroundColor: colors.background },
-          // The pane covers the left edge of a wide window, including any camera cutout there.
-          unstable_nativeProps: { headerConfig: { disableLeftInsetApplication: isWide } },
         }}
-        screenLayout={({ children }) => <ScreenInsets>{children}</ScreenInsets>}
-        layout={({ state, navigation, children }) => {
-          const show = (route: DetailRoute) => {
-            if (!isShowing(state, route)) navigation.dispatch(showBesideCollection(state, route));
-          };
-          return (
-            <AdaptiveShell
-              pane={
-                <CollectionPane
-                  selectedId={selectedPlantId(state)}
-                  onSelect={(id) => show(profileRoute(id))}
-                  onAdd={() => show(newPlantRoute)}
-                />
-              }>
-              {children}
-            </AdaptiveShell>
-          );
-        }}>
+        screenLayout={({ children }) => <ScreenInsets>{children}</ScreenInsets>}>
         <Stack.Screen name="index" options={{ title: 'LeafNote' }} />
         <Stack.Screen name="plants/new" options={{ title: 'Add plant' }} />
         <Stack.Screen name="plants/[id]/index" options={{ title: 'Plant' }} />
         <Stack.Screen name="plants/[id]/water" options={{ title: 'Log watering' }} />
       </Stack>
     </DatabaseProvider>
+  );
+}
+
+/** Expo Router shows this when a screen crashes. */
+export function ErrorBoundary({ retry }: ErrorBoundaryProps) {
+  return (
+    <ErrorPage
+      title="Something went wrong"
+      body="This is a bug in LeafNote. Your saved plants have not been deleted. Try again, or restart the app."
+      onRetry={retry}
+    />
   );
 }

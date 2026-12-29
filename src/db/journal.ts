@@ -1,16 +1,8 @@
+import type { EntryType, JournalEntry } from '@/model/journal';
+
 import { notifyDatabaseChange } from './changes';
-import type { Database } from './database';
-
-export type EntryType = 'watering';
-
-export type JournalEntry = {
-  id: string;
-  plantId: string;
-  type: EntryType;
-  occurredAt: number;
-  utcOffsetMinutes: number;
-  note: string | null;
-};
+import type { Database, Row } from './database';
+import { number, text } from './row';
 
 type NewWatering = { id: string; plantId: string; occurredAt: Date; note?: string };
 
@@ -38,12 +30,32 @@ export async function logWatering(db: Database, watering: NewWatering) {
 
 /** Newest care first, by when it happened rather than when it was entered. */
 export async function listEntries(db: Database, plantId: string): Promise<JournalEntry[]> {
-  return db.getAllAsync<JournalEntry>(
-    `SELECT id, plant_id AS plantId, type, occurred_at AS occurredAt,
-            utc_offset_minutes AS utcOffsetMinutes, note
+  const rows = await db.getAllAsync(
+    `SELECT id, plant_id, type, occurred_at, utc_offset_minutes, note
      FROM journal_entries
      WHERE plant_id = ?
      ORDER BY occurred_at DESC, created_at DESC, id DESC`,
     [plantId],
   );
+  return rows.map(toEntry);
+}
+
+function toEntry(row: Row): JournalEntry {
+  return {
+    id: text(row, 'id'),
+    plantId: text(row, 'plant_id'),
+    type: toEntryType(text(row, 'type')),
+    occurredAt: number(row, 'occurred_at'),
+    utcOffsetMinutes: number(row, 'utc_offset_minutes'),
+    note: row.note === null ? null : text(row, 'note'),
+  };
+}
+
+function toEntryType(saved: string): EntryType {
+  switch (saved) {
+    case 'watering':
+      return saved;
+    default:
+      throw new Error(`Unknown kind of journal entry: "${saved}".`);
+  }
 }

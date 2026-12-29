@@ -10,12 +10,11 @@ import { Message } from '@/ui/message';
 import { colors, fontSize, spacing, touchTarget } from '@/ui/theme';
 
 type PlantListProps = {
-  selectedId?: string;
   onSelect: (id: string) => void;
   onAdd: () => void;
 };
 
-export function PlantList({ selectedId, onSelect, onAdd }: PlantListProps) {
+export function PlantList({ onSelect, onAdd }: PlantListProps) {
   const insets = useSafeAreaInsets();
   const { data: plants, error } = useQuery(listPlants);
 
@@ -33,19 +32,15 @@ export function PlantList({ selectedId, onSelect, onAdd }: PlantListProps) {
             <Message title="No plants yet" body="Add your first plant to start its journal." />
           ) : undefined
         }
-        renderItem={({ item }) => {
-          const selected = item.id === selectedId;
-          return (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityState={{ selected }}
-              onPress={() => onSelect(item.id)}
-              style={({ pressed }) => [styles.row, (selected || pressed) && styles.highlighted]}>
-              <Text style={styles.name}>{item.name}</Text>
-              <Text style={styles.detail}>{describeLastWatering(item.lastWatering)}</Text>
-            </Pressable>
-          );
-        }}
+        renderItem={({ item }) => (
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => onSelect(item.id)}
+            style={({ pressed }) => [styles.row, pressed && styles.pressed]}>
+            <Text style={styles.name}>{item.name}</Text>
+            <Text style={styles.detail}>{describeLastWatering(item.lastWatering)}</Text>
+          </Pressable>
+        )}
       />
       <Footer bottomInset={insets.bottom}>
         <Text style={styles.notice}>
@@ -70,7 +65,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
   },
-  highlighted: { backgroundColor: colors.selected },
+  pressed: { backgroundColor: colors.pressed },
   name: { color: colors.text, fontSize: fontSize.body },
   detail: { color: colors.textMuted, fontSize: fontSize.small },
   notice: { color: colors.textMuted, fontSize: fontSize.small },

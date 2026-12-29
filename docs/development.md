@@ -11,10 +11,13 @@ See the [README](../README.md) for the quick start and the [PRD](PRD.md) for pro
 | Path | Contents |
 | --- | --- |
 | `src/app/` | Screens. Each file is an Expo Router route. |
-| `src/features/` | Components and hooks for plants, the journal, and the adaptive layout |
-| `src/db/` | Schema migrations, queries, and the hook that refreshes screens after a write |
+| `src/features/` | Components and hooks for plants and the journal, and `navigation/` for hooks that need the router |
+| `src/model/` | What a plant and a journal entry are. Plain types that depend on nothing |
+| `src/db/` | Schema migrations, queries, and the hook that refreshes screens after a write. Queries turn rows into model types |
 | `src/ui/` | Shared components, form behavior, and the theme |
 | `src/testing/`, `__mocks__/` | Test helpers. Tests run the app's real SQL on Node's built-in SQLite. |
+
+Dependencies point one way: screens use features, and features use `src/ui`. Screens and features read data through `src/db`, which uses `src/model`. `src/db` and `src/ui` never import each other, and only screens and `src/features/navigation/` use the router. `npm run lint` checks these rules. It also rejects `any` and type casts.
 
 Never edit a migration that has shipped. Add a new one to `src/db/migrations.ts`, so existing journals upgrade in place.
 
@@ -176,7 +179,7 @@ This is the planned primary workflow. Codespaces can remain available for remote
 6. Select the target and verify that editing TypeScript triggers Fast Refresh. On later sessions, start Metro with `npx expo start` and open the installed debug app. If the project adopts `expo-dev-client`, use `npx expo start --dev-client` after building it into the app.
 7. Repeat the standalone APK build locally and verify offline launch. With one connected target, install a compatible update using `adb install -r android/app/build/outputs/apk/release/app-release.apk`.
 
-The move is complete when a fresh local clone supports editing, native debugging, and standalone installation without the Codespace. Test both a phone and a tablet before declaring a responsive change complete.
+The move is complete when a fresh local clone supports editing, native debugging, and standalone installation without the Codespace. Test a phone in portrait and landscape before declaring a layout change complete.
 
 ## 5. Ship an APK that users can update
 
@@ -212,7 +215,7 @@ Use small branches and pull requests so a developer can review one behavior at a
 3. If using a coding agent, ask it to inspect the repository and relevant PRD sections, explain the approach, and identify tests. Give it a specific scope. Review the diff yourself, especially new dependencies, generated files, permissions, and storage migrations.
 4. Run `npm run lint`, `npm run typecheck`, and `npm test`, and exercise the changed workflow on a device. A successful build alone does not verify product behavior.
 5. Review `git status --short` and `git diff`. Stage intended paths explicitly, inspect `git diff --cached`, and commit a coherent change. Examples include `docs: describe the Android build workflow` and `feat: save a watering offline`.
-6. Push the branch and open a pull request with the requirement IDs, behavior change, verification results, and known gaps. Include phone and tablet screenshots for layout changes when available. Review before merging.
+6. Push the branch and open a pull request with the requirement IDs, behavior change, verification results, and known gaps. Include phone screenshots for layout changes when available. Review before merging.
 
 Commit application source, assets, tests, documentation, dependency manifests, lockfiles, and reviewed Expo configuration. Exclude build outputs, generated native directories under this workflow, `node_modules/`, `.expo/`, local SDK paths, and secrets. Update the PRD when requirements change and this guide when build or development steps change.
 

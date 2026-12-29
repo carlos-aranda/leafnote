@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { listEntries } from '@/db/journal';
 import { listPlants } from '@/db/plants';
 import { describeLastWatering, formatEntryTime } from '@/features/journal/format-time';
-import { mockAlerts, openApp, PHONE, resize, TABLET } from '@/testing/app';
+import { mockAlerts, openApp } from '@/testing/app';
 
 const plants = [
   { id: 'p1', name: 'Monstera' },
@@ -20,9 +20,8 @@ const noteField = () => screen.getByLabelText('Note (optional)');
 
 let alerts: ReturnType<typeof mockAlerts>;
 
-beforeEach(async () => {
+beforeEach(() => {
   alerts = mockAlerts();
-  await resize(PHONE);
 });
 
 afterEach(() => jest.restoreAllMocks());
@@ -79,15 +78,16 @@ test('a failed save keeps the note, logs nothing, and can be retried', async () 
   expect(await listEntries(db, 'p1')).toHaveLength(1);
 });
 
-test('in a wide window the collection updates as soon as a watering is saved', async () => {
-  await resize(TABLET);
+test('the list already shows a new watering when you go back to it', async () => {
   await openApp('/', [plants[0]]);
   await press(/No watering logged/);
   await press('Log watering');
   await press('Save');
+  await screen.findByText('Watering');
+  await testRouter.back();
 
+  expect(screen).toHavePathname('/');
   expect(await screen.findByRole('button', { name: /Last watered/ })).toBeTruthy();
-  expect(screen).toHavePathname('/plants/p1');
 });
 
 test('times show the clock where the watering was recorded', () => {

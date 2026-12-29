@@ -1,8 +1,8 @@
-import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { fireEvent, screen } from '@testing-library/react-native';
 import { testRouter } from 'expo-router/testing-library';
 
 import { listPlants } from '@/db/plants';
-import { mockAlerts, openApp, PHONE, resize, TABLET } from '@/testing/app';
+import { mockAlerts, openApp } from '@/testing/app';
 
 const press = async (name: RegExp | string) =>
   fireEvent.press(await screen.findByRole('button', { name }));
@@ -10,9 +10,8 @@ const nameField = () => screen.getByLabelText('Name');
 
 let alerts: ReturnType<typeof mockAlerts>;
 
-beforeEach(async () => {
+beforeEach(() => {
   alerts = mockAlerts();
-  await resize(PHONE);
 });
 
 afterEach(() => jest.restoreAllMocks());
@@ -77,21 +76,6 @@ test('leaving with an unsaved name asks first', async () => {
   expect(screen).toHavePathname('/plants/new');
   await alerts.tap('Discard');
   expect(screen).toHavePathname('/');
-});
-
-test('in a wide window the new plant appears selected in the collection', async () => {
-  await resize(TABLET);
-  await openApp();
-  await press('Add plant');
-  await fireEvent.changeText(nameField(), 'Monstera');
-  // The pane stays visible. Tapping its button again must not discard the form.
-  await press('Add plant');
-  expect(nameField().props.value).toBe('Monstera');
-
-  await press('Save');
-  await waitFor(() =>
-    expect(screen.getByRole('button', { name: /Monstera/, selected: true })).toBeTruthy(),
-  );
 });
 
 test('an unknown plant says so', async () => {

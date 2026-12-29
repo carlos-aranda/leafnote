@@ -12,7 +12,7 @@ const monday = new Date('2026-12-14T09:00:00Z');
 const friday = new Date('2026-12-18T09:00:00Z');
 
 const version = async (db: TestDatabase) =>
-  (await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version'))?.user_version;
+  (await db.getFirstAsync('PRAGMA user_version', []))?.user_version;
 
 describe('plants and waterings', () => {
   let db: TestDatabase;
@@ -63,6 +63,16 @@ describe('plants and waterings', () => {
   test('a blank note is stored as no note', async () => {
     await logWatering(db, { id: 'w1', plantId: 'a', occurredAt: monday, note: '  ' });
     expect((await listEntries(db, 'a'))[0].note).toBeNull();
+  });
+
+  test('an entry of an unknown kind is reported instead of shown as something else', async () => {
+    await db.runAsync(
+      `INSERT INTO journal_entries
+         (id, plant_id, type, occurred_at, utc_offset_minutes, created_at, updated_at)
+       VALUES ('x', 'a', 'dancing', 0, 0, 0, 0)`,
+      [],
+    );
+    await expect(listEntries(db, 'a')).rejects.toThrow(/Unknown kind.*dancing/);
   });
 
   test('invalid writes fail and are not announced', async () => {
