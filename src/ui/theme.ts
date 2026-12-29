@@ -1,21 +1,63 @@
-/** Visual values live here so a redesign does not have to touch every screen. */
-export const colors = {
-  background: '#FFFFFF',
-  pressed: '#DCE9E0',
-  border: '#C9D6CD',
-  inputBorder: '#6B7F72',
-  text: '#1B241E',
-  textMuted: '#55635A',
-  accent: '#30583D',
-  onAccent: '#FFFFFF',
+/** The visual rules from docs/design.md. Components read them from here, never as loose values. */
+export type Colors = {
+  background: string;
+  card: string;
+  menuBar: string;
+  line: string;
+  inputBorder: string;
+  text: string;
+  textMuted: string;
+  accent: string;
+  onAccent: string;
+  error: string;
+};
+
+export const lightColors: Colors = {
+  background: '#F0E6D4',
+  card: '#FFFAF0',
+  menuBar: '#FFFAF0',
+  line: '#E6D9C1',
+  inputBorder: '#675F4C',
+  text: '#2C2A1F',
+  textMuted: '#675F4C',
+  accent: '#3D5A3A',
+  onAccent: '#FFFAF0',
   error: '#A3261B',
-} as const;
+};
 
-export const spacing = { xs: 4, sm: 8, md: 16, lg: 24 } as const;
+export const darkColors: Colors = {
+  background: '#1D211A',
+  card: '#2B3026',
+  menuBar: '#252A20',
+  line: '#40473A',
+  inputBorder: '#C2BDA9',
+  text: '#F7EEDD',
+  textMuted: '#C2BDA9',
+  accent: '#F3B562',
+  onAccent: '#2A1C08',
+  error: '#FFB3A3',
+};
 
-export const fontSize = { small: 14, body: 16, title: 20 } as const;
+/**
+ * Font and size for each kind of text. The font already includes its weight, so do not add
+ * `fontWeight`: Android would thicken the letters a second time.
+ */
+export const textStyles = {
+  /** Only for the LeafNote name. */
+  appName: { fontFamily: 'BreeSerif_400Regular', fontSize: 28 },
+  title: { fontFamily: 'Gabarito_700Bold', fontSize: 30 },
+  heading: { fontFamily: 'Gabarito_600SemiBold', fontSize: 20 },
+  cardTitle: { fontFamily: 'Gabarito_600SemiBold', fontSize: 18 },
+  button: { fontFamily: 'Gabarito_600SemiBold', fontSize: 18 },
+  body: { fontFamily: 'Figtree_400Regular', fontSize: 16 },
+  bodyStrong: { fontFamily: 'Figtree_600SemiBold', fontSize: 16 },
+  note: { fontFamily: 'Figtree_400Regular', fontSize: 15 },
+  small: { fontFamily: 'Figtree_400Regular', fontSize: 14 },
+};
 
-export const radius = 8;
+export const spacing = { xs: 4, sm: 8, md: 18, lg: 24 };
+
+export const radius = { button: 17, input: 14 };
 
 /** Minimum height for anything tappable. */
 export const touchTarget = 48;

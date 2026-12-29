@@ -14,7 +14,7 @@ See the [README](../README.md) for the quick start and the [PRD](PRD.md) for pro
 | `src/features/` | Components and hooks for plants and the journal, and `navigation/` for hooks that need the router |
 | `src/model/` | What a plant and a journal entry are. Plain types that depend on nothing |
 | `src/db/` | Schema migrations, queries, and the hook that refreshes screens after a write. Queries turn rows into model types |
-| `src/ui/` | Shared components, form behavior, and the theme |
+| `src/ui/` | Shared components, form behavior, and the theme. Colours, fonts, and sizes are in `theme.ts` and follow [design.md](design.md) |
 | `src/testing/`, `__mocks__/` | Test helpers. Tests run the app's real SQL on Node's built-in SQLite. |
 
 Dependencies point one way: screens use features, and features use `src/ui`. Screens and features read data through `src/db`, which uses `src/model`. `src/db` and `src/ui` never import each other, and only screens and `src/features/navigation/` use the router. `npm run lint` checks these rules. It also rejects `any` and type casts.

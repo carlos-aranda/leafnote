@@ -11,10 +11,12 @@ import { Button } from '@/ui/button';
 import { FormScreen } from '@/ui/form-screen';
 import { Message } from '@/ui/message';
 import { TextField } from '@/ui/text-field';
-import { colors, fontSize } from '@/ui/theme';
+import { textStyles } from '@/ui/theme';
 import { useSave } from '@/ui/use-save';
+import { themed } from '@/ui/use-theme';
 
 export default function LogWateringScreen() {
+  const styles = useStyles();
   const db = useSQLiteContext();
   const { id: plantId } = useLocalSearchParams<{ id: string }>();
   const { data: plant } = usePlant(plantId);
@@ -51,7 +53,9 @@ export default function LogWateringScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  name: { color: colors.text, fontSize: fontSize.body, fontWeight: '600' },
-  detail: { color: colors.textMuted, fontSize: fontSize.body },
-});
+const useStyles = themed((colors) =>
+  StyleSheet.create({
+    name: { ...textStyles.heading, color: colors.text },
+    detail: { ...textStyles.body, color: colors.textMuted },
+  }),
+);

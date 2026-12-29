@@ -1,10 +1,13 @@
 import { StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
 
-import { colors, fontSize, radius, spacing, touchTarget } from './theme';
+import { radius, spacing, textStyles, touchTarget } from './theme';
+import { themed, useColors } from './use-theme';
 
 type TextFieldProps = Omit<TextInputProps, 'style' | 'accessibilityLabel'> & { label: string };
 
 export function TextField({ label, multiline, ...inputProps }: TextFieldProps) {
+  const styles = useStyles();
+  const colors = useColors();
   return (
     <View style={styles.field}>
       <Text style={styles.label}>{label}</Text>
@@ -12,23 +15,28 @@ export function TextField({ label, multiline, ...inputProps }: TextFieldProps) {
         {...inputProps}
         accessibilityLabel={label}
         multiline={multiline}
+        placeholderTextColor={colors.textMuted}
+        selectionColor={colors.accent}
         style={[styles.input, multiline && styles.multiline]}
       />
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  field: { gap: spacing.xs },
-  label: { color: colors.text, fontSize: fontSize.body },
-  input: {
-    minHeight: touchTarget,
-    padding: spacing.sm,
-    borderWidth: 1,
-    borderColor: colors.inputBorder,
-    borderRadius: radius,
-    color: colors.text,
-    fontSize: fontSize.body,
-  },
-  multiline: { minHeight: touchTarget * 2, textAlignVertical: 'top' },
-});
+const useStyles = themed((colors) =>
+  StyleSheet.create({
+    field: { gap: spacing.xs },
+    label: { ...textStyles.bodyStrong, color: colors.text },
+    input: {
+      minHeight: touchTarget,
+      padding: spacing.sm,
+      borderWidth: 1,
+      borderColor: colors.inputBorder,
+      borderRadius: radius.input,
+      backgroundColor: colors.card,
+      ...textStyles.body,
+      color: colors.text,
+    },
+    multiline: { minHeight: touchTarget * 2, textAlignVertical: 'top' },
+  }),
+);

@@ -9,9 +9,11 @@ import { usePlant } from '@/features/plants/use-plant';
 import { Button } from '@/ui/button';
 import { Footer } from '@/ui/footer';
 import { Message } from '@/ui/message';
-import { colors, fontSize, spacing } from '@/ui/theme';
+import { spacing, textStyles } from '@/ui/theme';
+import { themed } from '@/ui/use-theme';
 
 export default function PlantProfileScreen() {
+  const styles = useStyles();
   const { id } = useLocalSearchParams<{ id: string }>();
   const insets = useSafeAreaInsets();
   const { data: plant, error: plantError } = usePlant(id);
@@ -53,16 +55,18 @@ export default function PlantProfileScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1 },
-  list: { flex: 1 },
-  content: { flexGrow: 1 },
-  header: {
-    gap: spacing.xs,
-    padding: spacing.md,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border,
-  },
-  name: { color: colors.text, fontSize: fontSize.title, fontWeight: '600' },
-  detail: { color: colors.textMuted, fontSize: fontSize.body },
-});
+const useStyles = themed((colors) =>
+  StyleSheet.create({
+    screen: { flex: 1 },
+    list: { flex: 1 },
+    content: { flexGrow: 1 },
+    header: {
+      gap: spacing.xs,
+      padding: spacing.md,
+      borderBottomWidth: 1,
+      borderBottomColor: colors.line,
+    },
+    name: { ...textStyles.title, color: colors.text },
+    detail: { ...textStyles.body, color: colors.textMuted },
+  }),
+);

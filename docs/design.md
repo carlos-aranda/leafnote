@@ -59,7 +59,7 @@ Each kind of entry keeps its colour everywhere:
 
 Text needs a contrast of at least 4.5:1 against its background. The text pairs in the mockups range from 5.1:1 to 14.2:1. Colour is never the only signal: every coloured icon sits beside a text label.
 
-Error colours are not designed yet.
+Error text is `#A3261B` in light and `#FFB3A3` in dark. This is a first choice that no mockup shows.
 
 ## Type
 
@@ -114,4 +114,4 @@ State what was recorded, not what a plant needs. "Watered 7 days ago" is a fact;
 ## Still to decide
 
 - What a plant card shows before it has a photo
-- Empty screens, forms, and error states
+- Empty screens, forms, and error pages

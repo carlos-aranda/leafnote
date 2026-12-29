@@ -7,7 +7,8 @@ import { describeLastWatering } from '@/features/journal/format-time';
 import { Button } from '@/ui/button';
 import { Footer } from '@/ui/footer';
 import { Message } from '@/ui/message';
-import { colors, fontSize, spacing, touchTarget } from '@/ui/theme';
+import { spacing, textStyles, touchTarget } from '@/ui/theme';
+import { themed } from '@/ui/use-theme';
 
 type PlantListProps = {
   onSelect: (id: string) => void;
@@ -15,6 +16,7 @@ type PlantListProps = {
 };
 
 export function PlantList({ onSelect, onAdd }: PlantListProps) {
+  const styles = useStyles();
   const insets = useSafeAreaInsets();
   const { data: plants, error } = useQuery(listPlants);
 
@@ -53,20 +55,22 @@ export function PlantList({ onSelect, onAdd }: PlantListProps) {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1 },
-  list: { flex: 1 },
-  content: { flexGrow: 1 },
-  row: {
-    minHeight: touchTarget,
-    justifyContent: 'center',
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border,
-  },
-  pressed: { backgroundColor: colors.pressed },
-  name: { color: colors.text, fontSize: fontSize.body },
-  detail: { color: colors.textMuted, fontSize: fontSize.small },
-  notice: { color: colors.textMuted, fontSize: fontSize.small },
-});
+const useStyles = themed((colors) =>
+  StyleSheet.create({
+    container: { flex: 1 },
+    list: { flex: 1 },
+    content: { flexGrow: 1 },
+    row: {
+      minHeight: touchTarget,
+      justifyContent: 'center',
+      paddingHorizontal: spacing.md,
+      paddingVertical: spacing.sm,
+      borderBottomWidth: 1,
+      borderBottomColor: colors.line,
+    },
+    pressed: { backgroundColor: colors.card },
+    name: { ...textStyles.cardTitle, color: colors.text },
+    detail: { ...textStyles.small, color: colors.textMuted },
+    notice: { ...textStyles.small, color: colors.textMuted },
+  }),
+);
