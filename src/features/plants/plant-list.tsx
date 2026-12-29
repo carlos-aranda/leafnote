@@ -1,5 +1,4 @@
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { listPlants } from '@/db/plants';
 import { useQuery } from '@/db/use-query';
@@ -17,7 +16,6 @@ type PlantListProps = {
 
 export function PlantList({ onSelect, onAdd }: PlantListProps) {
   const styles = useStyles();
-  const insets = useSafeAreaInsets();
   const { data: plants, error } = useQuery(listPlants);
 
   return (
@@ -44,11 +42,7 @@ export function PlantList({ onSelect, onAdd }: PlantListProps) {
           </Pressable>
         )}
       />
-      <Footer bottomInset={insets.bottom}>
-        <Text style={styles.notice}>
-          Your journal is stored only on this device. Uninstalling LeafNote or clearing its storage
-          can erase it.
-        </Text>
+      <Footer>
         <Button title="Add plant" onPress={onAdd} />
       </Footer>
     </View>
@@ -71,6 +65,5 @@ const useStyles = themed((colors) =>
     pressed: { backgroundColor: colors.card },
     name: { ...textStyles.cardTitle, color: colors.text },
     detail: { ...textStyles.small, color: colors.textMuted },
-    notice: { ...textStyles.small, color: colors.textMuted },
   }),
 );

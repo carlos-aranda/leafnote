@@ -35,6 +35,7 @@ test.each([
     ['textMuted', 'background'],
     ['textMuted', 'card'],
     ['textMuted', 'menuBar'],
+    ['menuActive', 'menuBar'],
     ['error', 'menuBar'],
     ['accent', 'background'],
     ['onAccent', 'accent'],

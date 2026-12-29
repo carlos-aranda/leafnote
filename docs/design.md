@@ -27,7 +27,7 @@ Settings offers three choices:
 | Light | Always light |
 | Dark | Always dark |
 
-The choice is saved on the device and applied before the first screen appears, so the app never flashes the wrong theme.
+The choice is saved on the device and applied before the first screen appears, so the app never flashes the wrong theme. The splash screen is the exception: Android draws it before the app runs, so it follows the phone.
 
 ## Colours
 

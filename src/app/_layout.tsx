@@ -6,6 +6,7 @@ import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
 
 import { DatabaseProvider } from '@/db/database-provider';
+import { applySavedTheme } from '@/features/settings/use-theme-choice';
 import { ErrorPage } from '@/ui/error-page';
 import { fontFiles } from '@/ui/fonts';
 import { ScreenInsets } from '@/ui/screen-insets';
@@ -14,6 +15,7 @@ import { useColors, useIsDark } from '@/ui/use-theme';
 
 // The splash screen stays until the fonts are ready, so text never changes font on screen.
 SplashScreen.preventAutoHideAsync();
+applySavedTheme();
 
 export default function RootLayout() {
   const isDark = useIsDark();
@@ -50,11 +52,11 @@ export default function RootLayout() {
       <ThemeProvider value={navigationTheme(isDark, colors)}>
         <Stack
           screenOptions={{ headerTitleStyle: textStyles.heading, headerShadowVisible: false }}
-          screenLayout={({ children }) => <ScreenInsets>{children}</ScreenInsets>}>
-          <Stack.Screen
-            name="index"
-            options={{ title: 'LeafNote', headerTitleStyle: textStyles.appName }}
-          />
+          screenLayout={({ children, route }) =>
+            // The tabs keep their own screens clear, so the menu can reach both edges.
+            route.name === '(tabs)' ? <>{children}</> : <ScreenInsets>{children}</ScreenInsets>
+          }>
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="plants/new" options={{ title: 'Add plant' }} />
           <Stack.Screen name="plants/[id]/index" options={{ title: 'Plant' }} />
           <Stack.Screen name="plants/[id]/water" options={{ title: 'Log watering' }} />

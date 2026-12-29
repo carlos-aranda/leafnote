@@ -10,9 +10,9 @@ See the [README](../README.md) for the quick start and the [PRD](PRD.md) for pro
 
 | Path | Contents |
 | --- | --- |
-| `src/app/` | Screens. Each file is an Expo Router route. |
-| `src/features/` | Components and hooks for plants and the journal, and `navigation/` for hooks that need the router |
-| `src/model/` | What a plant and a journal entry are. Plain types that depend on nothing |
+| `src/app/` | Screens. Each file is an Expo Router route. The ones in `(tabs)/` appear in the bottom menu |
+| `src/features/` | Components and hooks for plants, the journal, and settings, and `navigation/` for hooks that need the router |
+| `src/model/` | What a plant, a journal entry, and a setting are. Plain types that depend on nothing |
 | `src/db/` | Schema migrations, queries, and the hook that refreshes screens after a write. Queries turn rows into model types |
 | `src/ui/` | Shared components, form behavior, and the theme. Colours, fonts, and sizes are in `theme.ts` and follow [design.md](design.md) |
 | `src/testing/`, `__mocks__/` | Test helpers. Tests run the app's real SQL on Node's built-in SQLite. |
@@ -60,7 +60,7 @@ The repository root contains `package.json` and `app.json`. Screens live in `src
    ```
 
 3. If the installed CLI prompts for the ngrok helper, follow its setup instructions. Confirm the terminal says Expo Go. If it targets a development build, press `s` to switch targets.
-4. Scan the QR code in Expo Go. Save a visible change in `src/app/index.tsx` and check that the device refreshes.
+4. Scan the QR code in Expo Go. Save a visible change in `src/app/(tabs)/index.tsx` and check that the device refreshes.
 5. Keep Metro running while editing. Stop it with Ctrl+C when finished. Treat the tunnel URL as externally reachable and avoid sharing it or embedding secrets in client code.
 
 The Codespace's private LAN address is usually unreachable from the phone. The tunnel gives the phone a route to Metro. The explicit ngrok argument worked with the project's CLI. If another CLI rejects it, inspect `npx expo start --help` for supported tunnel options.
