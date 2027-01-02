@@ -10,7 +10,6 @@ import { openTestDatabase, type TestDatabase } from '@/testing/test-database';
 
 const monday = new Date('2026-12-14T09:00:00Z');
 const tuesday = new Date('2026-12-15T09:00:00Z');
-const wednesday = new Date('2026-12-16T09:00:00Z')
 const friday = new Date('2026-12-18T09:00:00Z');
 
 const version = async (db: TestDatabase) =>
@@ -69,6 +68,21 @@ describe('plants and journal', () => {
       expect((await listEntries(db, 'a'))[0].note).toBeNull();
     });
 
+    test('the journal shows the newest entry first, whatever order they were entered in', async () => {
+      await addEntry(db, watering('w1', monday));
+      await addEntry(db, watering('w2', friday));
+      await addEntry(db, watering('w3', tuesday));
+
+      expect((await listEntries(db, 'a')).map(({ id }) => id)).toEqual(['w2', 'w3', 'w1']);
+    });
+
+    test('a repotting is read back as a repotting', async () => {
+      await addEntry(db, { ...watering('r1', monday), entryType: 'repotting' });
+
+      const [entry] = await listEntries(db, 'a');
+      expect(entry.entryType).toBe('repotting');
+    });
+
     test('an entry of an unknown kind is reported instead of shown as something else', async () => {
       await db.runAsync(
         `INSERT INTO journal_entries
@@ -102,8 +116,8 @@ describe('plants and journal', () => {
 
       const [plant] = await listPlants(db);
       expect(plant.lastWatering?.occurredAt).toBe(friday.getTime());
-      expect((await listEntries(db, 'a')).map(({ id }) => id)).toEqual(['w1', 'w2']);
     });
+
     test('adding a repotting entry won\'t change last watering entry', async()=>{
       await addEntry(db, watering('w1', monday));
       await addEntry(db,{id:'12', plantId:'a', entryType:'repotting', occurredAt: tuesday});
