@@ -58,9 +58,11 @@ Choose **Add plant**, give it a display name, and save. Common name, scientific 
 
 ### FR-02 · Record care or observations
 
-Open a plant and choose **Add entry**. Select a category, confirm when it happened, and save. A quick watering needs no note, measurement, or photo. For more detail, attach several photos, write a note, or fill in the optional fields below.
+Open a plant and choose **Add entry**. Select a category, confirm when it happened, and save. A quick watering needs no note or photo. For more detail, write a note or attach several photos.
 
-| Entry type | Useful details | Example |
+Every entry has the same fields: a type, a date and time, and an optional note. Details such as a water amount or a pot size go in the note. Separate fields for them can be added later if a feature needs to sort, chart, or compare those values. The table suggests what a note might mention for each type.
+
+| Entry type | Details to mention in the note | Example |
 | --- | --- | --- |
 | Watering | Amount, unit, method | “Bottom-watered the African violet for 15 minutes.” |
 | Fertilizing | Product, amount or dilution | “Used the new fertilizer today.” |
@@ -77,7 +79,7 @@ Open a plant and choose **Add entry**. Select a category, confirm when it happen
 
 The profile opens to a chronological journal. Filters give watering, health, pests, new leaves, leaf loss, and repotting their own views of the same history. Clear a filter to see the surrounding context, such as a move shortly before leaf loss.
 
-A backdated entry belongs on the day it happened. Editing or deleting it updates every view that uses it. Deleting the latest watering reveals the previous one. Confirm destructive actions before removing an entry or its photos.
+A backdated entry belongs on the day it happened. It keeps that local day even if the user later travels to another time zone. Editing or deleting it updates every view that uses it. Deleting the latest watering reveals the previous one. Confirm destructive actions before removing an entry or its photos.
 
 ### FR-03 · Build a photo history
 
@@ -89,7 +91,7 @@ Saved photos should remain available offline even if the original is removed fro
 
 ### FR-04 · Read the watering calendar
 
-Switch between one plant and the whole collection. Pick a date to see the actual waterings, their times and methods, and any scheduled tasks. Distinct labels separate **logged** from **planned**, even when both fall on the same day. Tap a logged watering to inspect or correct the original entry.
+Switch between one plant and the whole collection. Pick a date to see the actual waterings, their times and notes, and any scheduled tasks. Distinct labels separate **logged** from **planned**, even when both fall on the same day. Tap a logged watering to inspect or correct the original entry.
 
 The calendar counts recorded actions. Two waterings on one day remain two entries. A blank day means no watering was logged. It says nothing about whether the plant needed water.
 
@@ -149,7 +151,6 @@ All core workflows must work without network access or sign-in. Store records an
 
 The detailed defaults above are proposals for review. Resolve these questions before implementing the affected behavior. They do not block M1.
 
-- **M2 — Historical dates.** When a user travels, should the calendar preserve the day recorded at the plant's location or convert it to the device's current time zone?
 - **M3 — Imported photos.** Should a photo-only observation default to the capture date when available, or the import date?
 - **M4 — Recurrence.** If the user edits or deletes a watering after resolving its reminder, should LeafNote offer to recalculate the next due date?
 - **M4 — Notification timing.** What delivery tolerance is acceptable for a reminder scheduled at a specific time? Distinguish the saved due time from actual Android notification delivery.
