@@ -21,7 +21,7 @@ export const english: Texts = {
   plantNotSaved: 'The plant could not be saved. Your text is still here.',
 
   watering: 'Watering',
-  logWatering: 'Log watering',
+  addEntry: 'Add entry',
   lastWatered: (date) => `Last watered on ${date}`,
   daysAgo: (days) => (days === 0 ? 'Today' : days === 1 ? 'Yesterday' : `${days} days ago`),
   noWateringLogged: 'No watering logged',
@@ -29,12 +29,12 @@ export const english: Texts = {
   noEntriesYetHint: 'Care you log will appear here.',
   loggedWhenSaved: 'Logged with the time you tap Save.',
   optionalNote: 'Note (optional)',
-  wateringNotSaved: 'The watering could not be saved. Your note is still here.',
+  entryNotSaved: 'The entry could not be saved. Your note is still here.',
   repotting: 'Repotting',
 
   discardQuestion: 'Discard your changes?',
   unsavedPlant: 'This plant has not been saved.',
-  unsavedWatering: 'This watering has not been saved.',
+  unsavedEntry: 'This entry has not been saved.',
   keepEditing: 'Keep editing',
   discard: 'Discard',
 

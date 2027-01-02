@@ -16,7 +16,7 @@ import { textStyles } from '@/ui/theme';
 import { useSave } from '@/ui/use-save';
 import { themed } from '@/ui/use-theme';
 
-export default function LogWateringScreen() {
+export default function AddEntryScreen() {
   const styles = useStyles();
   const { texts } = useLanguage();
   const db = useSQLiteContext();
@@ -28,7 +28,7 @@ export default function LogWateringScreen() {
 
   const allowLeaving = useConfirmDiscard(
     note.trim().length > 0,
-    texts.unsavedWatering,
+    texts.unsavedEntry,
   );
   const { saving, failed, run } = useSave(async () => {
     await addEntry(db, { id: entryId, plantId, entryType: 'watering',occurredAt: new Date(), note });
@@ -40,7 +40,7 @@ export default function LogWateringScreen() {
 
   return (
     <FormScreen
-      error={failed ? texts.wateringNotSaved : undefined}
+      error={failed ? texts.entryNotSaved : undefined}
       footer={
         <Button
           title={failed ? texts.tryAgain : texts.save}

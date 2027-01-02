@@ -25,7 +25,7 @@ export type Texts = {
 
   // Journal
   watering: string;
-  logWatering: string;
+  addEntry: string;
   lastWatered: (date: string) => string;
   /** 0 is today. */
   daysAgo: (days: number) => string;
@@ -34,13 +34,13 @@ export type Texts = {
   noEntriesYetHint: string;
   loggedWhenSaved: string;
   optionalNote: string;
-  wateringNotSaved: string;
+  entryNotSaved: string;
   repotting:string;
 
   // Leaving a form
   discardQuestion: string;
   unsavedPlant: string;
-  unsavedWatering: string;
+  unsavedEntry: string;
   keepEditing: string;
   discard: string;
 

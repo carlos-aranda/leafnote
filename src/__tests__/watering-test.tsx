@@ -31,7 +31,7 @@ test('AC-02: a quick watering is still there after reopening, for that plant onl
 
   await openApp('/plants/p1', plants, path);
   expect(await screen.findByText('No entries yet')).toBeTruthy();
-  await press('Log watering');
+  await press('Add entry');
   await press('Save');
   expect(await screen.findByText('Watering')).toBeTruthy();
   expect(screen).toHavePathname('/plants/p1');
@@ -50,7 +50,7 @@ test('AC-02: a quick watering is still there after reopening, for that plant onl
 test('a note is saved without asking to discard it, and Back returns to the list', async () => {
   await openApp('/', [plants[0]]);
   await press(/Monstera/);
-  await press('Log watering');
+  await press('Add entry');
   await fireEvent.changeText(noteField(), 'Bottom-watered');
   await press('Save');
 
@@ -63,7 +63,7 @@ test('a note is saved without asking to discard it, and Back returns to the list
 test('a failed save keeps the note, logs nothing, and can be retried', async () => {
   jest.spyOn(console, 'warn').mockImplementation(() => {});
   const db = await openApp('/plants/p1', plants);
-  await press('Log watering');
+  await press('Add entry');
   await fireEvent.changeText(noteField(), 'Bottom-watered');
   jest.spyOn(db, 'runAsync').mockRejectedValueOnce(new Error('disk full'));
 
@@ -80,7 +80,7 @@ test('a failed save keeps the note, logs nothing, and can be retried', async () 
 test('the list already shows a new watering when you go back to it', async () => {
   await openApp('/', [plants[0]]);
   await press(/No watering logged/);
-  await press('Log watering');
+  await press('Add entry');
   await press('Save');
   await screen.findByText('Watering');
   await testRouter.back();

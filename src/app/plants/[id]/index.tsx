@@ -79,10 +79,10 @@ function Journal({ plant, entries }: { plant: Plant; entries: JournalEntry[] }) 
       />
       <Footer bottomInset={insets.bottom}>
         <Button
-          title={texts.logWatering}
+          title={texts.addEntry}
           icon="plus"
           onPress={() =>
-            router.push({ pathname: '/plants/[id]/water', params: { id: plant.id } })
+            router.push({ pathname: '/plants/[id]/add-entry', params: { id: plant.id } })
           }
         />
       </Footer>

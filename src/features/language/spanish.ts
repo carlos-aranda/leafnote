@@ -21,7 +21,7 @@ export const spanish: Texts = {
   plantNotSaved: 'No se pudo guardar la planta. Tu texto sigue aquí.',
 
   watering: 'Riego',
-  logWatering: 'Registrar riego',
+  addEntry: 'Registrar evento',
   lastWatered: (date) => `Último riego: ${date}`,
   daysAgo: (days) => (days === 0 ? 'Hoy' : days === 1 ? 'Ayer' : `Hace ${days} días`),
   noWateringLogged: 'Sin riegos registrados',
@@ -29,12 +29,12 @@ export const spanish: Texts = {
   noEntriesYetHint: 'Los cuidados que registres aparecerán aquí.',
   loggedWhenSaved: 'Se registra con la hora en que toques Guardar.',
   optionalNote: 'Nota (opcional)',
-  wateringNotSaved: 'No se pudo guardar el riego. Tu nota sigue aquí.',
+  entryNotSaved: 'No se pudo guardar el evento. Tu nota sigue aquí.',
   repotting: 'Cambio de maceta',
 
   discardQuestion: '¿Descartar los cambios?',
   unsavedPlant: 'Esta planta no se ha guardado.',
-  unsavedWatering: 'Este riego no se ha guardado.',
+  unsavedEntry: 'Este evento no se ha guardado.',
   keepEditing: 'Seguir editando',
   discard: 'Descartar',
 
