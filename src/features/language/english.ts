@@ -30,6 +30,7 @@ export const english: Texts = {
   loggedWhenSaved: 'Logged with the time you tap Save.',
   optionalNote: 'Note (optional)',
   wateringNotSaved: 'The watering could not be saved. Your note is still here.',
+  repotting: 'Repotting',
 
   discardQuestion: 'Discard your changes?',
   unsavedPlant: 'This plant has not been saved.',

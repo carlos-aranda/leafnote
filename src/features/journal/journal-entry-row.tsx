@@ -11,6 +11,7 @@ import { formatDayAndTime } from './format-time';
 /** Each kind of entry keeps its icon and colour everywhere. */
 const looks: Record<EntryType, { icon: IconName; color: keyof Colors }> = {
   watering: { icon: 'drop', color: 'water' },
+  repotting: {icon :'plant', color: 'growth'}
 };
 
 type JournalEntryRowProps = { entry: JournalEntry; isFirst: boolean; isLast: boolean };
@@ -20,7 +21,7 @@ export function JournalEntryRow({ entry, isFirst, isLast }: JournalEntryRowProps
   const styles = useStyles();
   const colors = useColors();
   const { language, texts } = useLanguage();
-  const names: Record<EntryType, string> = { watering: texts.watering };
+  const names: Record<EntryType, string> = { watering: texts.watering, repotting:texts.repotting };
   const look = looks[entry.entryType];
 
   return (

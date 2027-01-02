@@ -7,7 +7,7 @@ export type LocalTime = {
 };
 
 /** The kinds of entry. More follow in later milestones: 'watering' | 'repotting' | ... */
-export type EntryType = 'watering';
+export type EntryType = 'watering' | 'repotting';
 
 /** Something that happened to a plant. */
 export type JournalEntry = {

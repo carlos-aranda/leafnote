@@ -57,6 +57,8 @@ function toEntryType(saved: string): EntryType {
   switch (saved) {
     case 'watering':
       return saved;
+    case 'repotting':
+      return saved;
     default:
       throw new Error(`Unknown kind of journal entry: "${saved}".`);
   }

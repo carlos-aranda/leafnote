@@ -9,6 +9,8 @@ import { createPlant, getPlant, listPlants } from '@/db/plants';
 import { openTestDatabase, type TestDatabase } from '@/testing/test-database';
 
 const monday = new Date('2026-12-14T09:00:00Z');
+const tuesday = new Date('2026-12-15T09:00:00Z');
+const wednesday = new Date('2026-12-16T09:00:00Z')
 const friday = new Date('2026-12-18T09:00:00Z');
 
 const version = async (db: TestDatabase) =>
@@ -102,7 +104,14 @@ describe('plants and journal', () => {
       expect(plant.lastWatering?.occurredAt).toBe(friday.getTime());
       expect((await listEntries(db, 'a')).map(({ id }) => id)).toEqual(['w1', 'w2']);
     });
+    test('adding a repotting entry won\'t change last watering entry', async()=>{
+      await addEntry(db, watering('w1', monday));
+      await addEntry(db,{id:'12', plantId:'a', entryType:'repotting', occurredAt: tuesday});
+      const [plant] = await listPlants(db);
+      expect(plant.lastWatering?.occurredAt).toBe(monday.getTime());
+    });
   });
+
 });
 
 describe('migrations', () => {

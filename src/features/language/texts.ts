@@ -35,6 +35,7 @@ export type Texts = {
   loggedWhenSaved: string;
   optionalNote: string;
   wateringNotSaved: string;
+  repotting:string;
 
   // Leaving a form
   discardQuestion: string;

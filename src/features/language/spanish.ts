@@ -30,6 +30,7 @@ export const spanish: Texts = {
   loggedWhenSaved: 'Se registra con la hora en que toques Guardar.',
   optionalNote: 'Nota (opcional)',
   wateringNotSaved: 'No se pudo guardar el riego. Tu nota sigue aquí.',
+  repotting: 'Cambio de maceta',
 
   discardQuestion: '¿Descartar los cambios?',
   unsavedPlant: 'Esta planta no se ha guardado.',
