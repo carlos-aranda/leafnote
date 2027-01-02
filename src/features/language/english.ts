@@ -53,7 +53,6 @@ export const english: Texts = {
   noWateringLogged: 'No watering logged',
   noEntriesYet: 'No entries yet',
   noEntriesYetHint: 'Care you log will appear here.',
-  loggedWhenSaved: 'Logged with the time you tap Save.',
   optionalNote: 'Note (optional)',
   entryNotSaved: 'The entry could not be saved. Your note is still here.',
 

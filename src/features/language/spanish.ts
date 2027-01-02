@@ -53,7 +53,6 @@ export const spanish: Texts = {
   noWateringLogged: 'Sin riegos registrados',
   noEntriesYet: 'Aún no hay registros',
   noEntriesYetHint: 'Los cuidados que registres aparecerán aquí.',
-  loggedWhenSaved: 'Se registra con la hora en que toques Guardar.',
   optionalNote: 'Nota (opcional)',
   entryNotSaved: 'No se pudo guardar el registro. Tu nota sigue aquí.',
 

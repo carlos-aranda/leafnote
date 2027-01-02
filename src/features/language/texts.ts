@@ -41,7 +41,6 @@ export type Texts = {
   noWateringLogged: string;
   noEntriesYet: string;
   noEntriesYetHint: string;
-  loggedWhenSaved: string;
   optionalNote: string;
   entryNotSaved: string;
 

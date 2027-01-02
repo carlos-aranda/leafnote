@@ -17,6 +17,7 @@ import { textStyles } from '@/ui/theme';
 import { useSave } from '@/ui/use-save';
 import { themed } from '@/ui/use-theme';
 import { EntryTypePicker } from '@/features/journal/entry-type-picker';
+import { DateField } from '@/features/journal/date-field';
 
 export default function AddEntryScreen() {
   const styles = useStyles();
@@ -28,14 +29,14 @@ export default function AddEntryScreen() {
   const [entryId] = useState(() => randomUUID());
   const [note, setNote] = useState('');
   const [entryType, setEntryType] = useState<EntryType>('watering');
-
+  const [occurredAt, setOccurredAt] = useState<Date|null>(null);
 
   const allowLeaving = useConfirmDiscard(
-    note.trim().length > 0,
+    note.trim().length > 0 || occurredAt !== null,
     texts.unsavedEntry,
   );
   const { saving, failed, run } = useSave(async () => {
-    await addEntry(db, { id: entryId, plantId, entryType: entryType, occurredAt: new Date(), note });
+    await addEntry(db, { id: entryId, plantId, entryType: entryType, occurredAt: occurredAt ?? new Date(), note });
     allowLeaving();
     router.dismissTo({ pathname: '/plants/[id]', params: { id: plantId } });
   });
@@ -53,8 +54,8 @@ export default function AddEntryScreen() {
         />
       }>
       <Text style={styles.name}>{plant?.name}</Text>
-      <Text style={styles.detail}>{texts.loggedWhenSaved}</Text>
       <EntryTypePicker selected={entryType} onSelect={setEntryType} />
+      <DateField value={occurredAt} onChange={setOccurredAt}/>
       <TextField label={texts.optionalNote} value={note} onChangeText={setNote} multiline />
     </FormScreen>
   );
@@ -63,6 +64,5 @@ export default function AddEntryScreen() {
 const useStyles = themed((colors) =>
   StyleSheet.create({
     name: { ...textStyles.heading, color: colors.text },
-    detail: { ...textStyles.body, color: colors.textMuted },
   }),
 );

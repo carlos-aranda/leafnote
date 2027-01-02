@@ -99,3 +99,33 @@ test('the chosen type is the one that is saved', async () => {
   const [entry] = await listEntries(db, 'p1');
   expect(entry.entryType).toBe('repotting');
 });
+
+describe('choosing when it happened', () => {
+  const chosen = '2026-12-15T09:30:00';
+  const chooseDate = async () => {
+    await press(/When/);
+    await fireEvent.changeText(screen.getByLabelText('date'), chosen);
+    await fireEvent.changeText(screen.getByLabelText('time'), chosen);
+  };
+
+  test('an entry can be logged for an earlier day', async () => {
+    const db = await openApp('/plants/p1', plants);
+    await press('Add entry');
+    await chooseDate();
+    await press('Save: Watering');
+
+    const [entry] = await listEntries(db, 'p1');
+    expect(entry.occurredAt).toBe(new Date(chosen).getTime());
+    expect(alerts.alert).not.toHaveBeenCalled();
+  });
+
+  test('leaving after choosing a date asks first', async () => {
+    await openApp('/plants/p1', plants);
+    await press('Add entry');
+    await chooseDate();
+    await testRouter.back();
+
+    expect(alerts.alert).toHaveBeenCalled();
+    expect(screen).toHavePathname('/plants/p1/add-entry');
+  });
+});
