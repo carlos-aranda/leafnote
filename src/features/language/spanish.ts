@@ -20,7 +20,11 @@ export const spanish: Texts = {
   nameExample: 'Monstera · cocina',
   plantNotSaved: 'No se pudo guardar la planta. Tu texto sigue aquí.',
 
-  watering: 'Riego',
+  entryType: 'Tipo de evento',
+  entryTypes: {
+    watering: 'Riego',
+    repotting: 'Cambio de maceta',
+  },
   addEntry: 'Registrar evento',
   lastWatered: (date) => `Último riego: ${date}`,
   daysAgo: (days) => (days === 0 ? 'Hoy' : days === 1 ? 'Ayer' : `Hace ${days} días`),
@@ -30,7 +34,6 @@ export const spanish: Texts = {
   loggedWhenSaved: 'Se registra con la hora en que toques Guardar.',
   optionalNote: 'Nota (opcional)',
   entryNotSaved: 'No se pudo guardar el evento. Tu nota sigue aquí.',
-  repotting: 'Cambio de maceta',
 
   discardQuestion: '¿Descartar los cambios?',
   unsavedPlant: 'Esta planta no se ha guardado.',

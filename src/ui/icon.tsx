@@ -4,6 +4,7 @@ import Svg, { Path } from 'react-native-svg';
 /** Outlines on a 24 by 24 grid, in the notation SVG images use. */
 const shapes = {
   back: 'M19 12H5M11 6l-6 6 6 6',
+  check: 'M5 12.5l4.5 4.5L19 7.5',
   drop: 'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11Z',
   plant: 'M12 20v-9M12 13C12 9 9 7 4 7c0 4 3 6 8 6ZM12 11c0-4 3-6 8-6 0 4-3 6-8 6ZM8 20h8',
   plus: 'M12 5v14M5 12h14',

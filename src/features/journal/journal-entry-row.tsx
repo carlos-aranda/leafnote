@@ -1,18 +1,13 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import { useLanguage } from '@/features/language/use-language';
-import type { EntryType, JournalEntry } from '@/model/journal';
-import { Icon, type IconName } from '@/ui/icon';
-import { radius, spacing, textStyles, type Colors } from '@/ui/theme';
+import type { JournalEntry } from '@/model/journal';
+import { Icon } from '@/ui/icon';
+import { radius, spacing, textStyles } from '@/ui/theme';
 import { themed, useColors } from '@/ui/use-theme';
 
+import { entryLooks } from './entry-looks';
 import { formatDayAndTime } from './format-time';
-
-/** Each kind of entry keeps its icon and colour everywhere. */
-const looks: Record<EntryType, { icon: IconName; color: keyof Colors }> = {
-  watering: { icon: 'drop', color: 'water' },
-  repotting: {icon :'plant', color: 'growth'}
-};
 
 type JournalEntryRowProps = { entry: JournalEntry; isFirst: boolean; isLast: boolean };
 
@@ -21,8 +16,7 @@ export function JournalEntryRow({ entry, isFirst, isLast }: JournalEntryRowProps
   const styles = useStyles();
   const colors = useColors();
   const { language, texts } = useLanguage();
-  const names: Record<EntryType, string> = { watering: texts.watering, repotting:texts.repotting };
-  const look = looks[entry.entryType];
+  const look = entryLooks[entry.entryType];
 
   return (
     <View style={[styles.row, isFirst && styles.first, isLast && styles.last]}>
@@ -32,7 +26,7 @@ export function JournalEntryRow({ entry, isFirst, isLast }: JournalEntryRowProps
         </View>
         <View style={styles.texts}>
           <View style={styles.heading}>
-            <Text style={styles.type}>{names[entry.entryType]}</Text>
+            <Text style={styles.type}>{texts.entryTypes[entry.entryType]}</Text>
             <Text style={styles.time}>{formatDayAndTime(entry, language)}</Text>
           </View>
           {entry.note && <Text style={styles.note}>{entry.note}</Text>}

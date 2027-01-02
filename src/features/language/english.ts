@@ -20,7 +20,11 @@ export const english: Texts = {
   nameExample: 'Monstera · kitchen',
   plantNotSaved: 'The plant could not be saved. Your text is still here.',
 
-  watering: 'Watering',
+  entryType: 'Type of entry',
+  entryTypes: {
+    watering: 'Watering',
+    repotting: 'Repotting',
+  },
   addEntry: 'Add entry',
   lastWatered: (date) => `Last watered on ${date}`,
   daysAgo: (days) => (days === 0 ? 'Today' : days === 1 ? 'Yesterday' : `${days} days ago`),
@@ -30,7 +34,6 @@ export const english: Texts = {
   loggedWhenSaved: 'Logged with the time you tap Save.',
   optionalNote: 'Note (optional)',
   entryNotSaved: 'The entry could not be saved. Your note is still here.',
-  repotting: 'Repotting',
 
   discardQuestion: 'Discard your changes?',
   unsavedPlant: 'This plant has not been saved.',

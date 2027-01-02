@@ -1,3 +1,4 @@
+import type { EntryType } from '@/model/journal';
 import type { LanguageChoice, ThemeChoice } from '@/model/settings';
 
 /** Every text the app shows. Each language implements all of it, or the app does not compile. */
@@ -24,7 +25,8 @@ export type Texts = {
   plantNotSaved: string;
 
   // Journal
-  watering: string;
+  entryType: string;
+  entryTypes: Record<EntryType, string>;
   addEntry: string;
   lastWatered: (date: string) => string;
   /** 0 is today. */
@@ -35,7 +37,6 @@ export type Texts = {
   loggedWhenSaved: string;
   optionalNote: string;
   entryNotSaved: string;
-  repotting:string;
 
   // Leaving a form
   discardQuestion: string;
