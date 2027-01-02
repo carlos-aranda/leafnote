@@ -6,6 +6,7 @@
     "@expo-google-fonts/bree-serif": "^0.4.1",
     "@expo-google-fonts/figtree": "^0.4.1",
     "@expo-google-fonts/gabarito": "^0.4.2",
+    "@expo/ui": "~58.2.1",
     "expo": "~58.1.4",
     "expo-asset": "~58.0.21",
     "expo-constants": "~58.0.16",

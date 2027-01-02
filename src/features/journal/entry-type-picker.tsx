@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useLanguage } from '@/features/language/use-language';
 import { entryGroups, entryTypes, type EntryType } from '@/model/journal';
+import { ChoiceRow } from '@/ui/choice-row';
 import { Icon } from '@/ui/icon';
 import { radius, textStyles } from '@/ui/theme';
 import { themed, useColors } from '@/ui/use-theme';
@@ -20,16 +21,14 @@ export function EntryTypePicker({ selected, onSelect }: EntryTypePickerProps) {
 
   if (!open) {
     return (
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={`${texts.entryType}: ${texts.entryTypes[selected]}`}
-        accessibilityState={{ expanded: false }}
+      <ChoiceRow
+        label={texts.entryType}
+        value={texts.entryTypes[selected]}
+        icon={entryLooks[selected].icon}
+        iconColor={colors[entryLooks[selected].color]}
+        action={texts.change}
         onPress={() => setOpen(true)}
-        style={[styles.card, styles.row]}>
-        <TypeName entryType={selected} />
-        <Text style={styles.change}>{texts.change}</Text>
-        <Icon name="down" color={colors.textMuted} size={20} />
-      </Pressable>
+      />
     );
   }
 
@@ -52,27 +51,18 @@ export function EntryTypePicker({ selected, onSelect }: EntryTypePickerProps) {
                   setOpen(false);
                 }}
                 style={[styles.row, styles.divided]}>
-                <TypeName entryType={entryType} />
+                <Icon
+                  name={entryLooks[entryType].icon}
+                  color={colors[entryLooks[entryType].color]}
+                  size={22}
+                />
+                <Text style={styles.name}>{texts.entryTypes[entryType]}</Text>
                 {entryType === selected && <Icon name="check" color={colors.accent} size={20} />}
               </Pressable>
             ))}
         </View>
       ))}
     </View>
-  );
-}
-
-function TypeName({ entryType }: { entryType: EntryType }) {
-  const styles = useStyles();
-  const colors = useColors();
-  const { texts } = useLanguage();
-  const look = entryLooks[entryType];
-
-  return (
-    <>
-      <Icon name={look.icon} color={colors[look.color]} size={22} />
-      <Text style={styles.name}>{texts.entryTypes[entryType]}</Text>
-    </>
   );
 }
 
@@ -89,6 +79,5 @@ const useStyles = themed((colors) =>
     group: { ...textStyles.label, paddingTop: 16, paddingBottom: 6, color: colors.textMuted },
     divided: { borderTopWidth: 1, borderTopColor: colors.line },
     name: { ...textStyles.bodyStrong, flex: 1, color: colors.text },
-    change: { ...textStyles.small, color: colors.textMuted },
   }),
 );

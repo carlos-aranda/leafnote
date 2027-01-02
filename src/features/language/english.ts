@@ -6,6 +6,8 @@ export const english: Texts = {
   restartToTryAgain: 'Restart LeafNote to try again.',
   automatic: 'Automatic',
   back: 'Back',
+  ok: 'OK',
+  cancel: 'Cancel',
 
   plants: 'Plants',
   myPlants: 'My plants',
@@ -43,6 +45,9 @@ export const english: Texts = {
     health: 'Health',
   },
   addEntry: 'Add entry',
+  when: 'When',
+  now: 'Now',
+  notInTheFuture: 'That time has not come yet. Choose an earlier one.',
   lastWatered: (date) => `Last watered on ${date}`,
   daysAgo: (days) => (days === 0 ? 'Today' : days === 1 ? 'Yesterday' : `${days} days ago`),
   noWateringLogged: 'No watering logged',

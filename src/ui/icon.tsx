@@ -7,6 +7,7 @@ const shapes = {
   bottle: 'M7 8h10l1.5 12h-13L7 8ZM9 8V4h6v4M9.5 12.5h5M9.5 16h5',
   bug:
     'M8 12a4 4 0 0 1 8 0v3a4 4 0 0 1-8 0ZM12 8v11M8 13H4M20 13h-4M8.5 10L5 7M15.5 10L19 7M8.5 17L5 20M15.5 17l3.5 3',
+  calendar: 'M5 6h14v14H5ZM5 11h14M9 3v5M15 3v5',
   check: 'M5 12.5l4.5 4.5L19 7.5',
   cross: 'M9 4h6v5h5v6h-5v5H9v-5H4V9h5Z',
   cutting:

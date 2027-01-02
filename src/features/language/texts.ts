@@ -9,6 +9,8 @@ export type Texts = {
   restartToTryAgain: string;
   automatic: string;
   back: string;
+  ok: string;
+  cancel: string;
 
   // Plants
   plants: string;
@@ -30,6 +32,9 @@ export type Texts = {
   entryTypes: Record<EntryType, string>;
   entryGroups: Record<EntryGroup, string>;
   addEntry: string;
+  when: string;
+  now: string;
+  notInTheFuture: string;
   lastWatered: (date: string) => string;
   /** 0 is today. */
   daysAgo: (days: number) => string;
