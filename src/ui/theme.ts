@@ -18,6 +18,8 @@ export type Colors = {
   appIconLeaf: string;
   water: string;
   growth: string;
+  problem: string;
+  treatment: string;
   error: string;
 };
 
@@ -39,6 +41,8 @@ export const lightColors: Colors = {
   appIconLeaf: '#FFE3A8',
   water: '#2B6C8A',
   growth: '#4C6B2C',
+  problem: '#AB4A14',
+  treatment: '#7A4A86',
   error: '#A3261B',
 };
 
@@ -60,6 +64,8 @@ export const darkColors: Colors = {
   appIconLeaf: '#2F4A2C',
   water: '#9CC9DD',
   growth: '#B9CF8F',
+  problem: '#F5A56B',
+  treatment: '#DCB8E0',
   error: '#FFB3A3',
 };
 

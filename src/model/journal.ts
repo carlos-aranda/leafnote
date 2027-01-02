@@ -7,10 +7,28 @@ export type LocalTime = {
 };
 
 /** Every kind of entry, in the order the form lists them. */
-export const entryTypes = ['watering', 'repotting'] as const;
+export const entryTypes = [
+  'watering',
+  'fertilizing',
+  'repotting',
+  'pruning',
+  'propagation',
+  'relocation',
+  'newLeaves',
+  'flowering',
+  'leafLoss',
+  'observation',
+  'illness',
+  'pests',
+  'treatment',
+] as const;
 
 /** One of the kinds above: 'watering' | 'repotting' | ... */
 export type EntryType = (typeof entryTypes)[number];
+
+/** The headings the form lists them under, in order. */
+export const entryGroups = ['care', 'changes', 'health'] as const;
+export type EntryGroup = (typeof entryGroups)[number];
 
 /** Something that happened to a plant. */
 export type JournalEntry = {

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useLanguage } from '@/features/language/use-language';
-import { entryTypes, type EntryType } from '@/model/journal';
+import { entryGroups, entryTypes, type EntryType } from '@/model/journal';
 import { Icon } from '@/ui/icon';
 import { radius, textStyles } from '@/ui/theme';
 import { themed, useColors } from '@/ui/use-theme';
@@ -35,19 +35,28 @@ export function EntryTypePicker({ selected, onSelect }: EntryTypePickerProps) {
 
   return (
     <View accessibilityRole="radiogroup" accessibilityLabel={texts.entryType} style={styles.card}>
-      {entryTypes.map((entryType, index) => (
-        <Pressable
-          key={entryType}
-          accessibilityRole="radio"
-          accessibilityState={{ checked: entryType === selected }}
-          onPress={() => {
-            onSelect(entryType);
-            setOpen(false);
-          }}
-          style={[styles.row, index > 0 && styles.divided]}>
-          <TypeName entryType={entryType} />
-          {entryType === selected && <Icon name="check" color={colors.accent} size={20} />}
-        </Pressable>
+      {entryGroups.map((group) => (
+        <View key={group}>
+          <Text accessibilityRole="header" style={styles.group}>
+            {texts.entryGroups[group]}
+          </Text>
+          {entryTypes
+            .filter((entryType) => entryLooks[entryType].group === group)
+            .map((entryType) => (
+              <Pressable
+                key={entryType}
+                accessibilityRole="radio"
+                accessibilityState={{ checked: entryType === selected }}
+                onPress={() => {
+                  onSelect(entryType);
+                  setOpen(false);
+                }}
+                style={[styles.row, styles.divided]}>
+                <TypeName entryType={entryType} />
+                {entryType === selected && <Icon name="check" color={colors.accent} size={20} />}
+              </Pressable>
+            ))}
+        </View>
       ))}
     </View>
   );
@@ -77,6 +86,7 @@ const useStyles = themed((colors) =>
       backgroundColor: colors.card,
     },
     row: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56 },
+    group: { ...textStyles.label, paddingTop: 16, paddingBottom: 6, color: colors.textMuted },
     divided: { borderTopWidth: 1, borderTopColor: colors.line },
     name: { ...textStyles.bodyStrong, flex: 1, color: colors.text },
     change: { ...textStyles.small, color: colors.textMuted },

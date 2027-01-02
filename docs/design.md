@@ -53,8 +53,8 @@ Each kind of entry keeps its colour everywhere:
 | Kind | Light | Dark |
 |---|---|---|
 | Water | `#2B6C8A` | `#9CC9DD` |
-| Growth, pruning | `#4C6B2C` | `#B9CF8F` |
-| Pests, inspection | `#AB4A14` | `#F5A56B` |
+| Growth and everyday care | `#4C6B2C` | `#B9CF8F` |
+| Problems, leaf loss, observations | `#AB4A14` | `#F5A56B` |
 | Treatment | `#7A4A86` | `#DCB8E0` |
 
 Text needs a contrast of at least 4.5:1 against its background. The text pairs in the mockups range from 5.1:1 to 14.2:1. Colour is never the only signal: every coloured icon sits beside a text label.
@@ -105,7 +105,7 @@ Until a plant has a photo, its card shows a small plant outline on a plain tile.
 
 A plant without a photo starts with its name instead. The last watering is a full sentence here: "Last watered on Dec 20th".
 
-**Add entry.** The chosen type is one row with its icon and name, and starts as Watering. Tapping it opens the list of types in its place, one per line, and choosing one closes it. The form stays calm however many types there are. Then the note. The Save button names what it saves, such as "Save: Watering".
+**Add entry.** The chosen type is one row with its icon and name, and starts as Watering. Tapping it opens the list of types in its place, one per line under Care, Changes, and Health, and choosing one closes it. The form stays calm however many types there are. Then the note. The Save button names what it saves, such as "Save: Watering".
 
 **Settings.** Theme choice, language (Automatic, English, or Español), a reminder that the journal is stored only on this device, and the app version.
 
