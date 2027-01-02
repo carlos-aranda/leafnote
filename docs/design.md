@@ -105,6 +105,8 @@ Until a plant has a photo, its card shows a small plant outline on a plain tile.
 
 A plant without a photo starts with its name instead. The last watering is a full sentence here: "Last watered on Dec 20th".
 
+**Add entry.** The chosen type is one row with its icon and name, and starts as Watering. Tapping it opens the list of types in its place, one per line, and choosing one closes it. The form stays calm however many types there are. Then the note. The Save button names what it saves, such as "Save: Watering".
+
 **Settings.** Theme choice, language (Automatic, English, or Español), a reminder that the journal is stored only on this device, and the app version.
 
 Tablets use the phone layout for now. A side-by-side layout may come later.

@@ -26,6 +26,7 @@ export type Texts = {
 
   // Journal
   entryType: string;
+  change: string;
   entryTypes: Record<EntryType, string>;
   addEntry: string;
   lastWatered: (date: string) => string;

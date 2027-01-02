@@ -88,3 +88,14 @@ test('the list already shows a new watering when you go back to it', async () =>
   expect(screen).toHavePathname('/');
   expect(await screen.findByRole('button', { name: /Last watered/ })).toBeTruthy();
 });
+
+test('the chosen type is the one that is saved', async () => {
+  const db = await openApp('/plants/p1', plants);
+  await press('Add entry');
+  await press(/Type of entry/);
+  await fireEvent.press(await screen.findByRole('radio', { name: 'Repotting' }));
+  await press('Save: Repotting');
+
+  const [entry] = await listEntries(db, 'p1');
+  expect(entry.entryType).toBe('repotting');
+});

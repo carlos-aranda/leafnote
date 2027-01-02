@@ -21,6 +21,7 @@ export const spanish: Texts = {
   plantNotSaved: 'No se pudo guardar la planta. Tu texto sigue aquí.',
 
   entryType: 'Tipo de evento',
+  change: 'Cambiar',
   entryTypes: {
     watering: 'Riego',
     repotting: 'Cambio de maceta',

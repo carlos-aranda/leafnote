@@ -21,6 +21,7 @@ export const english: Texts = {
   plantNotSaved: 'The plant could not be saved. Your text is still here.',
 
   entryType: 'Type of entry',
+  change: 'Change',
   entryTypes: {
     watering: 'Watering',
     repotting: 'Repotting',
