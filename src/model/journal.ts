@@ -18,7 +18,7 @@ export const entryTypes = [
   'flowering',
   'leafLoss',
   'observation',
-  'illness',
+  'symptoms',
   'pests',
   'treatment',
 ] as const;

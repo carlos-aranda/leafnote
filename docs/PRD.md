@@ -67,8 +67,8 @@ Every entry has the same fields: a type, a date and time, and an optional note. 
 | Watering | Amount, unit, method | “Bottom-watered the African violet for 15 minutes.” |
 | Fertilizing | Product, amount or dilution | “Used the new fertilizer today.” |
 | New leaves / leaf loss | Count, location, condition | “Two new leaves, one older leaf dropped.” Use separate entries for gains and losses. |
-| Illness or symptoms | Visible signs, affected part, severity, suspected cause | “Pale patches on the underside. Cause unknown.” |
-| Pests | Suspected pest, affected area, extent | “Fine webbing on two croton leaves.” |
+| Symptoms | Visible signs, affected part, severity, suspected cause | “Pale patches on the underside. Cause unknown.” |
+| Pest sighting | Suspected pest, affected area, extent | “Fine webbing on two croton leaves.” |
 | Treatment | Action taken, product, follow-up notes | “Cleaned the affected leaves. Recheck Friday.” |
 | Repotting | Old and new pot, substrate, root observations | “Moved from 12 cm to 16 cm. Added bark to the mix.” |
 | Pruning | What was removed and why | “Removed two damaged stems.” |

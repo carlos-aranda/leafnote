@@ -21,7 +21,7 @@ export const entryLooks: Record<EntryType, EntryLook> = {
   flowering: { icon: 'flower', color: 'growth', group: 'changes' },
   leafLoss: { icon: 'fallingLeaf', color: 'problem', group: 'changes' },
   observation: { icon: 'eye', color: 'problem', group: 'changes' },
-  illness: { icon: 'thermometer', color: 'problem', group: 'health' },
+  symptoms: { icon: 'thermometer', color: 'problem', group: 'health' },
   pests: { icon: 'bug', color: 'problem', group: 'health' },
   treatment: { icon: 'cross', color: 'treatment', group: 'health' },
 };

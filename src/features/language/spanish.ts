@@ -20,7 +20,7 @@ export const spanish: Texts = {
   nameExample: 'Monstera · cocina',
   plantNotSaved: 'No se pudo guardar la planta. Tu texto sigue aquí.',
 
-  entryType: 'Tipo de evento',
+  entryType: 'Tipo de registro',
   change: 'Cambiar',
   entryTypes: {
     watering: 'Riego',
@@ -33,8 +33,8 @@ export const spanish: Texts = {
     flowering: 'Floración',
     leafLoss: 'Pérdida de hojas',
     observation: 'Observación',
-    illness: 'Enfermedad',
-    pests: 'Plaga',
+    symptoms: 'Síntomas',
+    pests: 'Detección de plaga',
     treatment: 'Tratamiento',
   },
   entryGroups: {
@@ -42,19 +42,19 @@ export const spanish: Texts = {
     changes: 'Cambios',
     health: 'Salud',
   },
-  addEntry: 'Registrar evento',
+  addEntry: 'Añadir registro',
   lastWatered: (date) => `Último riego: ${date}`,
   daysAgo: (days) => (days === 0 ? 'Hoy' : days === 1 ? 'Ayer' : `Hace ${days} días`),
   noWateringLogged: 'Sin riegos registrados',
-  noEntriesYet: 'Aún no hay eventos',
+  noEntriesYet: 'Aún no hay registros',
   noEntriesYetHint: 'Los cuidados que registres aparecerán aquí.',
   loggedWhenSaved: 'Se registra con la hora en que toques Guardar.',
   optionalNote: 'Nota (opcional)',
-  entryNotSaved: 'No se pudo guardar el evento. Tu nota sigue aquí.',
+  entryNotSaved: 'No se pudo guardar el registro. Tu nota sigue aquí.',
 
   discardQuestion: '¿Descartar los cambios?',
   unsavedPlant: 'Esta planta no se ha guardado.',
-  unsavedEntry: 'Este evento no se ha guardado.',
+  unsavedEntry: 'Este registro no se ha guardado.',
   keepEditing: 'Seguir editando',
   discard: 'Descartar',
 

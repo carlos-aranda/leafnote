@@ -33,8 +33,8 @@ export const english: Texts = {
     flowering: 'Flowering',
     leafLoss: 'Leaf loss',
     observation: 'Observation',
-    illness: 'Illness',
-    pests: 'Pests',
+    symptoms: 'Symptoms',
+    pests: 'Pest sighting',
     treatment: 'Treatment',
   },
   entryGroups: {
