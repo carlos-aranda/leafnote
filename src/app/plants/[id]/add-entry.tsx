@@ -3,6 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
 import { StyleSheet, Text } from 'react-native';
+import type { EntryType} from '@/model/journal';
 
 import { addEntry } from '@/db/journal';
 import { useLanguage } from '@/features/language/use-language';
@@ -15,6 +16,7 @@ import { TextField } from '@/ui/text-field';
 import { textStyles } from '@/ui/theme';
 import { useSave } from '@/ui/use-save';
 import { themed } from '@/ui/use-theme';
+import { EntryTypePicker } from '@/features/journal/entry-type-picker';
 
 export default function AddEntryScreen() {
   const styles = useStyles();
@@ -25,13 +27,15 @@ export default function AddEntryScreen() {
   // One ID per form, so saving again after a failure cannot log the watering twice.
   const [entryId] = useState(() => randomUUID());
   const [note, setNote] = useState('');
+  const [entryType, setEntryType] = useState<EntryType>('watering');
+
 
   const allowLeaving = useConfirmDiscard(
     note.trim().length > 0,
     texts.unsavedEntry,
   );
   const { saving, failed, run } = useSave(async () => {
-    await addEntry(db, { id: entryId, plantId, entryType: 'watering',occurredAt: new Date(), note });
+    await addEntry(db, { id: entryId, plantId, entryType: entryType, occurredAt: new Date(), note });
     allowLeaving();
     router.dismissTo({ pathname: '/plants/[id]', params: { id: plantId } });
   });
@@ -43,13 +47,14 @@ export default function AddEntryScreen() {
       error={failed ? texts.entryNotSaved : undefined}
       footer={
         <Button
-          title={failed ? texts.tryAgain : texts.save}
+          title={failed ? texts.tryAgain : `${texts.save}: ${texts.entryTypes[entryType]}`}
           disabled={!plant || saving}
           onPress={run}
         />
       }>
       <Text style={styles.name}>{plant?.name}</Text>
       <Text style={styles.detail}>{texts.loggedWhenSaved}</Text>
+      <EntryTypePicker selected={entryType} onSelect={setEntryType} />
       <TextField label={texts.optionalNote} value={note} onChangeText={setNote} multiline />
     </FormScreen>
   );
