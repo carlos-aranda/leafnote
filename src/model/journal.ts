@@ -13,7 +13,7 @@ export type EntryType = 'watering';
 export type JournalEntry = {
   id: string;
   plantId: string;
-  type: EntryType;
+  entryType: EntryType;
   occurredAt: number;
   utcOffsetMinutes: number;
   note: string | null;

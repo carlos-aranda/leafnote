@@ -4,7 +4,7 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
 import { StyleSheet, Text } from 'react-native';
 
-import { logWatering } from '@/db/journal';
+import { addEntry } from '@/db/journal';
 import { useLanguage } from '@/features/language/use-language';
 import { useConfirmDiscard } from '@/features/navigation/use-confirm-discard';
 import { usePlant } from '@/features/plants/use-plant';
@@ -31,7 +31,7 @@ export default function LogWateringScreen() {
     texts.unsavedWatering,
   );
   const { saving, failed, run } = useSave(async () => {
-    await logWatering(db, { id: entryId, plantId, occurredAt: new Date(), note });
+    await addEntry(db, { id: entryId, plantId, entryType: 'watering',occurredAt: new Date(), note });
     allowLeaving();
     router.dismissTo({ pathname: '/plants/[id]', params: { id: plantId } });
   });

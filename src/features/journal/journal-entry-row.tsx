@@ -21,7 +21,7 @@ export function JournalEntryRow({ entry, isFirst, isLast }: JournalEntryRowProps
   const colors = useColors();
   const { language, texts } = useLanguage();
   const names: Record<EntryType, string> = { watering: texts.watering };
-  const look = looks[entry.type];
+  const look = looks[entry.entryType];
 
   return (
     <View style={[styles.row, isFirst && styles.first, isLast && styles.last]}>
@@ -31,7 +31,7 @@ export function JournalEntryRow({ entry, isFirst, isLast }: JournalEntryRowProps
         </View>
         <View style={styles.texts}>
           <View style={styles.heading}>
-            <Text style={styles.type}>{names[entry.type]}</Text>
+            <Text style={styles.type}>{names[entry.entryType]}</Text>
             <Text style={styles.time}>{formatDayAndTime(entry, language)}</Text>
           </View>
           {entry.note && <Text style={styles.note}>{entry.note}</Text>}

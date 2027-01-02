@@ -3,11 +3,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { onDatabaseChange } from '@/db/changes';
-import { listEntries, logWatering } from '@/db/journal';
+import { listEntries, addEntry, type NewEntry } from '@/db/journal';
 import { migrate, SCHEMA_VERSION } from '@/db/migrations';
 import { createPlant, getPlant, listPlants } from '@/db/plants';
 import { openTestDatabase, type TestDatabase } from '@/testing/test-database';
-
 const monday = new Date('2026-12-14T09:00:00Z');
 const friday = new Date('2026-12-18T09:00:00Z');
 
@@ -27,7 +26,7 @@ describe('plants and waterings', () => {
   afterEach(() => db.close());
 
   test('plants with the same name stay separate', async () => {
-    await logWatering(db, { id: 'w1', plantId: 'a', occurredAt: monday });
+    await addEntry(db, { id: 'w1', plantId: 'a', entryType:'watering',occurredAt: monday });
 
     expect(await getPlant(db, 'a')).toEqual({
       id: 'a',
@@ -42,8 +41,8 @@ describe('plants and waterings', () => {
   });
 
   test('the latest watering is the one that happened last, not the one entered last', async () => {
-    await logWatering(db, { id: 'w1', plantId: 'a', occurredAt: friday });
-    await logWatering(db, { id: 'w2', plantId: 'a', occurredAt: monday });
+    await addEntry(db, { id: 'w1', plantId: 'a', entryType:'watering', occurredAt: friday });
+    await addEntry(db, { id: 'w2', plantId: 'a', entryType:'watering', occurredAt: monday });
 
     const [plant] = await listPlants(db);
     expect(plant.lastWatering?.occurredAt).toBe(friday.getTime());
@@ -51,9 +50,9 @@ describe('plants and waterings', () => {
   });
 
   test('retrying a save does not create duplicates', async () => {
-    const watering = { id: 'w1', plantId: 'a', occurredAt: monday, note: ' Bottom-watered ' };
-    await logWatering(db, watering);
-    await logWatering(db, watering);
+    const watering: NewEntry= { id: 'w1', plantId: 'a', entryType:'watering', occurredAt: monday, note: ' Bottom-watered ' };
+    await addEntry(db, watering);
+    await addEntry(db, watering);
     await createPlant(db, { id: 'a', name: 'Monstera' });
 
     expect((await listEntries(db, 'a')).map((entry) => entry.note)).toEqual(['Bottom-watered']);
@@ -61,7 +60,7 @@ describe('plants and waterings', () => {
   });
 
   test('a blank note is stored as no note', async () => {
-    await logWatering(db, { id: 'w1', plantId: 'a', occurredAt: monday, note: '  ' });
+    await addEntry(db, { id: 'w1', plantId: 'a', entryType:'watering', occurredAt: monday, note: '  ' });
     expect((await listEntries(db, 'a'))[0].note).toBeNull();
   });
 
@@ -81,7 +80,7 @@ describe('plants and waterings', () => {
 
     await expect(createPlant(db, { id: 'c', name: '  ' })).rejects.toThrow(/CHECK/);
     await expect(
-      logWatering(db, { id: 'w1', plantId: 'missing', occurredAt: monday }),
+      addEntry(db, { id: 'w1', plantId: 'missing', entryType:'watering', occurredAt: monday }),
     ).rejects.toThrow(/FOREIGN KEY/);
     expect(listener).not.toHaveBeenCalled();
 
@@ -106,7 +105,7 @@ describe('migrations', () => {
     const first = openTestDatabase(file);
     await migrate(first);
     await createPlant(first, { id: 'a', name: 'Monstera' });
-    await logWatering(first, { id: 'w1', plantId: 'a', occurredAt: monday });
+    await addEntry(first, { id: 'w1', plantId: 'a', entryType:'watering', occurredAt: monday });
     first.close();
 
     const second = openTestDatabase(file);

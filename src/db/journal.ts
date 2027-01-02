@@ -4,23 +4,24 @@ import { notifyDatabaseChange } from './changes';
 import type { Database, Row } from './database';
 import { number, text } from './row';
 
-type NewWatering = { id: string; plantId: string; occurredAt: Date; note?: string };
+export type NewEntry = { id: string; plantId: string; entryType:EntryType; occurredAt: Date; note?: string };
 
 /** Create `id` once per form, so that retrying a save cannot log the watering twice. */
-export async function logWatering(db: Database, watering: NewWatering) {
+export async function addEntry(db: Database, newEntry: NewEntry) {
   const now = Date.now();
   await db.runAsync(
     `INSERT INTO journal_entries
        (id, plant_id, type, occurred_at, utc_offset_minutes, note, created_at, updated_at)
-     VALUES (?, ?, 'watering', ?, ?, ?, ?, ?)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
      ON CONFLICT (id) DO NOTHING`,
     [
-      watering.id,
-      watering.plantId,
-      watering.occurredAt.getTime(),
+      newEntry.id,
+      newEntry.plantId,
+      newEntry.entryType,
+      newEntry.occurredAt.getTime(),
       // JavaScript reports minutes behind UTC. Stored as minutes ahead, so UTC+2 is 120.
-      -watering.occurredAt.getTimezoneOffset(),
-      watering.note?.trim() || null,
+      -newEntry.occurredAt.getTimezoneOffset(),
+      newEntry.note?.trim() || null,
       now,
       now,
     ],
@@ -44,7 +45,7 @@ function toEntry(row: Row): JournalEntry {
   return {
     id: text(row, 'id'),
     plantId: text(row, 'plant_id'),
-    type: toEntryType(text(row, 'type')),
+    entryType: toEntryType(text(row, 'type')),
     occurredAt: number(row, 'occurred_at'),
     utcOffsetMinutes: number(row, 'utc_offset_minutes'),
     note: row.note === null ? null : text(row, 'note'),
@@ -52,6 +53,7 @@ function toEntry(row: Row): JournalEntry {
 }
 
 function toEntryType(saved: string): EntryType {
+ 
   switch (saved) {
     case 'watering':
       return saved;
