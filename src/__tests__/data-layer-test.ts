@@ -6,6 +6,7 @@ import { onDatabaseChange } from '@/db/changes';
 import { addEntry, listEntries, type NewEntry } from '@/db/journal';
 import { migrate, SCHEMA_VERSION } from '@/db/migrations';
 import { createPlant, getPlant, listPlants } from '@/db/plants';
+import { entryTypes } from '@/model/journal';
 import { openTestDatabase, type TestDatabase } from '@/testing/test-database';
 
 const monday = new Date('2026-12-14T09:00:00Z');
@@ -76,11 +77,11 @@ describe('plants and journal', () => {
       expect((await listEntries(db, 'a')).map(({ id }) => id)).toEqual(['w2', 'w3', 'w1']);
     });
 
-    test('a repotting is read back as a repotting', async () => {
-      await addEntry(db, { ...watering('r1', monday), entryType: 'repotting' });
+    test.each(entryTypes)('a %s entry is read back as the same type', async (entryType) => {
+      await addEntry(db, { ...watering('e1', monday), entryType });
 
       const [entry] = await listEntries(db, 'a');
-      expect(entry.entryType).toBe('repotting');
+      expect(entry.entryType).toBe(entryType);
     });
 
     test('an entry of an unknown kind is reported instead of shown as something else', async () => {

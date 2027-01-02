@@ -2,15 +2,12 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useLanguage } from '@/features/language/use-language';
-import type { EntryType } from '@/model/journal';
+import { entryTypes, type EntryType } from '@/model/journal';
 import { Icon } from '@/ui/icon';
 import { radius, textStyles } from '@/ui/theme';
 import { themed, useColors } from '@/ui/use-theme';
 
 import { entryLooks } from './entry-looks';
-
-/** The types to choose from, in the order they appear. */
-const options: EntryType[] = ['watering', 'repotting'];
 
 type EntryTypePickerProps = { selected: EntryType; onSelect: (entryType: EntryType) => void };
 
@@ -38,7 +35,7 @@ export function EntryTypePicker({ selected, onSelect }: EntryTypePickerProps) {
 
   return (
     <View accessibilityRole="radiogroup" accessibilityLabel={texts.entryType} style={styles.card}>
-      {options.map((entryType, index) => (
+      {entryTypes.map((entryType, index) => (
         <Pressable
           key={entryType}
           accessibilityRole="radio"

@@ -6,8 +6,11 @@ export type LocalTime = {
   utcOffsetMinutes: number;
 };
 
-/** The kinds of entry. More follow in later milestones: 'watering' | 'repotting' | ... */
-export type EntryType = 'watering' | 'repotting';
+/** Every kind of entry, in the order the form lists them. */
+export const entryTypes = ['watering', 'repotting'] as const;
+
+/** One of the kinds above: 'watering' | 'repotting' | ... */
+export type EntryType = (typeof entryTypes)[number];
 
 /** Something that happened to a plant. */
 export type JournalEntry = {

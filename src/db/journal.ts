@@ -1,4 +1,4 @@
-import type { EntryType, JournalEntry } from '@/model/journal';
+import { entryTypes, type EntryType, type JournalEntry } from '@/model/journal';
 
 import { notifyDatabaseChange } from './changes';
 import type { Database, Row } from './database';
@@ -53,13 +53,7 @@ function toEntry(row: Row): JournalEntry {
 }
 
 function toEntryType(saved: string): EntryType {
- 
-  switch (saved) {
-    case 'watering':
-      return saved;
-    case 'repotting':
-      return saved;
-    default:
-      throw new Error(`Unknown kind of journal entry: "${saved}".`);
-  }
+  const known = entryTypes.find((entryType) => entryType === saved);
+  if (!known) throw new Error(`Unknown kind of journal entry: "${saved}".`);
+  return known;
 }
