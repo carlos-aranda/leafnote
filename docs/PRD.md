@@ -27,7 +27,7 @@ Each milestone should leave a working app. The order is a proposal for dividing 
 | ID | Deliverable | Exit check |
 | --- | --- | --- |
 | M1 | Create and open a plant, log a watering, and show the updated history on a phone. Save locally from day one. | AC-01, AC-02, AC-03 |
-| M2 | Complete collection management, event categories, editing, filters, and calendar. | AC-04 through AC-07 |
+| M2 | Complete collection management, event categories, editing, the sick mark, filters, and calendar. | AC-04 through AC-07, AC-18 |
 | M3 | Capture, import, manage, and review photos. | AC-08 through AC-10 |
 | M4 | Schedule local reminders, resolve tasks, and reconcile recorded care. | AC-11 through AC-16 |
 | M5 | Verify the full journey offline and on different screen sizes. | AC-17 and all previous checks |
@@ -70,6 +70,7 @@ Every entry has the same fields: a type, a date and time, and an optional note. 
 | Symptoms | Visible signs, affected part, severity, suspected cause | “Pale patches on the underside. Cause unknown.” |
 | Pest sighting | Suspected pest, affected area, extent | “Fine webbing on two croton leaves.” |
 | Treatment | Action taken, product, follow-up notes | “Cleaned the affected leaves. Recheck Friday.” |
+| Recovered | How the plant looks now, what worked | “No mites for two weeks. Soap did it.” |
 | Repotting | Old and new pot, substrate, root observations | “Moved from 12 cm to 16 cm. Added bark to the mix.” |
 | Pruning | What was removed and why | “Removed two damaged stems.” |
 | Relocation | Previous and new location | “Moved from the kitchen counter to the east window.” |
@@ -80,6 +81,15 @@ Every entry has the same fields: a type, a date and time, and an optional note. 
 The profile opens to a chronological journal. Filters give watering, health, pests, new leaves, leaf loss, and repotting their own views of the same history. Clear a filter to see the surrounding context, such as a move shortly before leaf loss.
 
 A backdated entry belongs on the day it happened. It keeps that local day even if the user later travels to another time zone. Editing or deleting it updates every view that uses it. Deleting the latest watering reveals the previous one. Confirm destructive actions before removing an entry or its photos.
+
+#### Sick plants
+
+A plant is **sick** when its journal has a pest sighting or symptoms with no later Recovered entry. Once a treatment follows the problem, the mark reads **In treatment** instead. A Recovered entry removes the mark. The plant's page and its card in the collection both show it.
+
+- The mark is worked out from the journal and never stored. Order depends on when things happened, so adding, editing, backdating, or deleting an entry updates it.
+- Only the user decides that a plant has recovered. Time passing or a treatment never removes the mark.
+- A treatment alone, such as a preventive soap bath, does not mark a plant as sick. Neither does leaf loss or an observation.
+- One Recovered entry closes every open problem of that plant. Following two problems separately belongs to health cases in FUT-02.
 
 ### FR-03 · Build a photo history
 
@@ -146,6 +156,7 @@ All core workflows must work without network access or sign-in. Store records an
 | AC-15 | FR-05 | Skip a fixed occurrence, edit the next time, then cancel the series. No obsolete notification fires and no care is logged. With alerts disabled, a new task remains visible in the app. |
 | AC-16 | FR-01, FR-05 | Archive a plant with a pending reminder. Verify no alert fires. Restore it and verify old alerts do not replay. |
 | AC-17 | FR-01–06 | Complete the brown-spot scenario offline on Android, restarting between sessions. Confirm that each view agrees about the plant, dates, photos, and outstanding tasks. |
+| AC-18 | FR-02 | Log a pest sighting. The plant's page and card show Sick. Log a treatment, and both show In treatment. Log Recovered, and the mark disappears. Delete the Recovered entry, and In treatment returns. On another plant, log only a treatment. No mark appears. |
 
 ## Product decisions to confirm
 
@@ -169,7 +180,7 @@ These are proposed extensions, with no promised delivery order. Each builds on a
 
 **Growth albums.** Choose a monthly photo reminder, use the previous photo as a framing reference, and record height and leaf count. Select two dates for side-by-side comparison or turn the album into a timelapse. Mark milestones such as the first fenestrated monstera leaf or the first flower after repotting.
 
-**Health cases.** Start a case from a symptom or pest entry. For a croton with suspected spider mites, attach the first photos, link later inspections and treatments, and schedule a recheck. Record whether symptoms improved, stayed the same, or worsened. Close the case with an outcome or reopen it if the problem returns. A suspected cause can remain unconfirmed throughout.
+**Health cases.** The MVP marks a plant as sick until it recovers, without telling problems apart. Cases follow each problem on its own. Start a case from a symptom or pest entry. For a croton with suspected spider mites, attach the first photos, link later inspections and treatments, and schedule a recheck. Record whether symptoms improved, stayed the same, or worsened. Close the case with an outcome or reopen it if the problem returns. A suspected cause can remain unconfirmed throughout.
 
 **Propagation and genealogy.** Log three cuttings from one pothos. Give each its own progress record from cutting to first roots to potting. Promote a rooted cutting into a plant profile without losing its parent link or early photos. Mark another as gifted and the third as unsuccessful. The family tree should still show all three outcomes.
 

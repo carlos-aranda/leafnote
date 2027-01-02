@@ -46,7 +46,7 @@ The choice is saved on the device and applied before the first screen appears, s
 | Accent | `#3D5A3A` | `#F3B562` | Main button, checkboxes |
 | On accent | `#FFFAF0` | `#2A1C08` | Text on the accent |
 | Active menu item | `#35522F` | `#F3B562` | Bottom menu |
-| Status label | `#8A3B12` on `#F8D9BF` | `#FFC59A` on `#543018` | "Under treatment" |
+| Status label | `#8A3B12` on `#F8D9BF` | `#FFC59A` on `#543018` | "Sick", "In treatment" |
 
 Each kind of entry keeps its colour everywhere:
 
